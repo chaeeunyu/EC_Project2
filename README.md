@@ -5,12 +5,12 @@ Team Project Using the Firmware for STM32F4, Embedded Controller, HGU
 --------------------------------------------------------------------------
 
 ## 깃 연동 방법
-# 작업 시작 전
+- 작업 시작 전
 git pull                 ← 팀원이 올린 걸 먼저 받기
 
-# ... 코드 작업 ...
+- ... 코드 작업 ...
 
-# 작업 끝
+- 작업 끝
 git status               ← 뭐가 올라가는지 확인
 git add .
 git commit -m "변경사항"

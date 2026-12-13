@@ -6,9 +6,11 @@
 
 **12/12 바뀐 점:** WEKIT 키트(MG90S, 4채널 CdS 모듈, 태양광 패널) → SG90 ×3 + 낱개 GL5537 ×4 + 폼보드 몸체. 패널 전압 측정 삭제. 조이스틱·버튼 → PC 키보드(USART2) + 보드 B1. 가림막은 헤드가 아니라 **본체 옆 별도 스탠드**. RGB LED 10Φ와 FND 1자리는 둘 다 공통 양극(common anode, 핀 LOW = 켜짐). DHT11(온습도)을 MCU2 PA1에 추가.
 
+**12/13 바뀐 점:** DHT11을 MCU1 PC4로 옮기고 LM35DT는 뺌(온도는 DHT11로 SHADE 판단, 30 °C / 27 °C). MCU2 고습 경고 HUMID_HIGH 삭제. 그림(정면도, 블록도, 회로도)은 아직 옛 배치입니다.
+
 ## 1. 부품 위치 (정면도, front view)
 
-원칙은 그대로입니다. 헤드와 같이 움직여야 하는 것(LDR, LM35)만 헤드에 올리고, 나머지는 움직이지 않는 베이스나 스탠드에 둡니다. 헤드에서 내려가는 선은 8가닥(LDR 5 + LM35 3)뿐입니다.
+원칙은 그대로입니다. 헤드와 같이 움직여야 하는 것(LDR)만 헤드에 올리고, 나머지는 움직이지 않는 베이스나 스탠드에 둡니다. 헤드에서 내려가는 선은 LDR 5가닥뿐입니다(12/13 LM35 삭제).
 
 ![폼보드 몸체 정면도와 부품 위치](https://raw.githubusercontent.com/chaeeunyu/EC-STM32F4-22200476/main/ProjectDesign/Layout/img/front_view.svg)
 
@@ -33,14 +35,14 @@ MCU 하나가 조원 한 명의 몫으로 평가되므로, MCU1은 "실행(execu
 |  | MCU1 · Tracker (실행, 파트너) | MCU2 · Ground Station (판단, Chaeeun) |
 | --- | --- | --- |
 | 위치 | 폼보드 몸체 옆 (MCU1 + 브레드보드 + HC-06) | 1~3 m 떨어진 별도 박스, PC에 USB 연결 |
-| analog 센서 | LDR(GL5537) ×4, LM35DT | 빗물 AO |
-| digital 센서 · 입력 | B1 버튼 (현장 재보정 CALIB) | 빗물 DO, DHT11 (1-wire), HC-SR04 (접근 감지), B1 (물리 E_STOP), PC 키보드 (USART2) |
+| analog 센서 | LDR(GL5537) ×4 | 빗물 AO |
+| digital 센서 · 입력 | DHT11 (1-wire, 온도), B1 버튼 (현장 재보정 CALIB) | 빗물 DO, HC-SR04 (접근 감지), B1 (물리 E_STOP), PC 키보드 (USART2) |
 | 액추에이터 · 표시 | SG90 ×3 (pan, tilt, 가림막), RGB LED, FND | I2C LCD, LD2 (링크 상태) |
-| 주요 주변장치 | ADC injected + regular, TIM2 trigger, TIM3 PWM, GPIO, EXTI13 | ADC injected (SW start), EXTI0/13, I2C1, TIM1 ICAP, TIM4 PWM, USART2 |
+| 주요 주변장치 | ADC injected, TIM2 trigger, TIM3 PWM, GPIO (DHT11 1-wire), EXTI13 | ADC injected (SW start), EXTI0/13, I2C1, TIM1 ICAP, TIM4 PWM, USART2 |
 | 타이머 인터럽트 | TIM5 UI 100 ms (+ ADC JEOC) | TIM3 UI 50 ms (+ TIM1 capture, SysTick) |
 | FSM | Tracker FSM: INIT/CALIB, SCAN, TRACK, JOG, HOLD, STOW_POS, SHADE | System FSM: AUTO, MANUAL, RAIN_STOW, E_STOP, LINK_LOST |
 | 통신 | HC-06 slave. 명령 실행, 상태 보고 | HC-06 master (AT+ROLE=M). 모드 결정, 명령 송신, 링크 감시 |
-| 온습도 | - | DHT11 (PA1, GPIO 1-wire, ecDHT11). 고습 경고 HUMID_HIGH (+ 빗물 AO와 함께 예비 RAIN_STOW) |
+| 온도 | DHT11 (PC4, GPIO 1-wire, ecDHT11). ≥ 30 °C → SHADE, ≤ 27 °C 해제 | - |
 
 ![MCU1과 MCU2 블록도](https://raw.githubusercontent.com/chaeeunyu/EC-STM32F4-22200476/main/ProjectDesign/Layout/img/mcu_block.svg)
 
@@ -52,7 +54,7 @@ PNG: [mcu_block.png](https://raw.githubusercontent.com/chaeeunyu/EC-STM32F4-2220
 flowchart LR
   subgraph MCU1["MCU1 · Tracker (실행)"]
     LDR["LDR GL5537 ×4"] -->|ADC injected| TF[Tracker FSM]
-    T["LM35DT"] -->|ADC regular| TF
+    T["DHT11"] -->|GPIO 1-wire| TF
     B1a["B1"] -->|EXTI13| TF
     TF -->|TIM3 PWM| SV["SG90 ×3"]
     TF -->|GPIO| D["RGB LED · FND"]
@@ -62,7 +64,6 @@ flowchart LR
     K["PC 키보드"] -->|USART2| SF
     B1b["B1 (E_STOP)"] -->|EXTI13| SF
     U["HC-SR04"] -->|TIM4 PWM · TIM1 ICAP| SF
-    H["DHT11"] -->|GPIO 1-wire| SF
     SF -->|I2C1| L["LCD 1602"]
   end
   SF -- "명령: mode, jogX, jogY (HC-06 M → S)" --> TF
@@ -77,7 +78,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | GL5537 ×4 + 십자 칸막이 | MCU1 | 헤드판 70×70 앞면 (UL/UR/LL/LR) | 헤드와 같은 방향을 봐야 오차가 의미 있음 |
 | 10 kΩ ×4 (분압) | MCU1 | 브레드보드 | 헤드를 가볍게, 고치기 쉽게 |
-| LM35DT | MCU1 | 헤드판 뒷면 | 헤드 표면 온도, 앞면은 빛을 가림 |
+| DHT11 (PC4) | MCU1 | 베이스 옆면 (헤드 근처, 그늘) | 주변 온도. ≥ 30 °C면 SHADE |
 | tilt 서보 SG90 | MCU1 | 타워 오른쪽 판 | 헤드를 위아래로 |
 | pan 서보 SG90 | MCU1 | 베이스 윗판, 혼이 위 | 몸 전체를 좌우로 |
 | 가림막 서보 SG90 + ㄱ자 판 | MCU1 | 본체 옆 스탠드 (S0 위) | 헤드를 가볍게, SHADE 위치에서만 덮음 |
@@ -88,8 +89,8 @@ flowchart LR
 | I2C LCD 1602 | MCU2 | 스테이션 박스 윗면 | 시스템 모드, 각도, 온도, 링크 상태 |
 | HC-06 (master) | MCU2 | MCU2 브레드보드 | AT+ROLE=M, 같은 PIN의 slave에 자동 연결 |
 | PC 키보드 | MCU2 | ST-LINK USB (USART2) | 수동 조작, 모드, E_STOP, 해제 |
-| DHT11 (PA1) | MCU2 | 스테이션 박스 옆면 (빗물 센서 근처, 그늘) | 주변 온습도. 습도 > H_HIGH면 LCD 경고(HUMID_HIGH) |
 
 ## 5. 확인이 필요한 것
 
-- DHT11: FSM 역할은 고습 경고(HUMID_HIGH, 12/12 확정, 설계 문서 4-1 반영). 모듈에 DATA pull-up이 있는지 확인(없으면 4.7~10 kΩ → 3V3).
+- DHT11 (12/13 MCU1 PC4로 이동): FSM 역할은 SHADE 온도 판단(30 / 27 °C). 고습 경고 HUMID_HIGH는 삭제. 모듈에 DATA pull-up이 있는지 확인(없으면 4.7~10 kΩ → 3V3).
+- 그림 다시 그리기: 정면도(LM35 삭제), 블록도·회로도(DHT11 MCU2 PA1 → MCU1 PC4).

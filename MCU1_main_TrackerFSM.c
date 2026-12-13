@@ -82,6 +82,28 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 // Stow movement speed
 #define STOW_STEP       20
 
+// Manual jog step (MCU2는 방향 -1/0/+1만 보내고, 이동량 Δ는 MCU1이 정함)
+#define JOG_STEP        40
+
+// Bluetooth packet protocol (DesignDoc 7-3, MCU2_SystemFSM.c와 반드시 같은 값)
+// MCU2 -> MCU1 (50 ms) : [STX | 'C' | mode | jogX | jogY | CHK]                 6 bytes
+// MCU1 -> MCU2 (100 ms): [STX | 'S' | state | pan | tilt | temp | V | CHK]       8 bytes
+// CHK = ID ^ DATA bytes (XOR, STX 제외)
+#define PKT_STX             0x02
+#define ID_CMD              'C'     // MCU2 -> MCU1 : mode, jogX, jogY
+#define ID_STAT             'S'     // MCU1 -> MCU2 : state, pan, tilt, temp, V
+#define CMD_LEN             3
+#define STAT_LEN            5
+
+#define CMD_AUTO            0       // 자동 추적 (SCAN/TRACK)
+#define CMD_JOG             1       // 수동 jog -> MANUAL
+#define CMD_STOW            2       // 빗물 -> STOW_POS
+#define CMD_HOLD            3       // E_STOP / 장애물 / LINK_LOST -> HOLD
+
+#define RX_BUF_SIZE         32
+#define LINK_TIMEOUT_MS     500     // CMD 50 ms 주기 -> 10개 연속 놓치면 link lost
+#define STATUS_PERIOD_MS    100     // STAT 송신 주기 (MCU2 link timeout 500 ms보다 충분히 짧게)
+
 
 // FND
 PinName_t pinFND[8] = {PB_12, PB_13, PB_14, PB_15, PC_6, PC_9, PC_10, PC_11};
@@ -142,17 +164,18 @@ uint8_t cds_sat = 0;
 
 
 // BLuetooth (UART)
-volatile uint8_t rx_buffer[32];   // 수신 데이터 저장
+volatile uint8_t rx_buffer[RX_BUF_SIZE];   // 수신 데이터 저장 (ring buffer)
 volatile uint8_t rx_head = 0;     // 데이터 저장 위치
 volatile uint8_t rx_tail = 0;     // 데이터 읽기 위치
 volatile uint8_t rx_overflow = 0; // 버퍼 초과 여부
 
-uint32_t last_rain_time = 0;
-uint32_t last_obs_time = 0;
-
-uint8_t rain_received = 0;
-uint8_t obs_received = 0;
-uint8_t key_cmd = 0;
+// Received CMD packet
+uint8_t  cmd_mode    = CMD_HOLD;  // MCU2 명령 모드 (아직 못 받았으면 HOLD로 간주)
+int8_t   jog_x       = 0;         // -1 left / 0 / +1 right
+int8_t   jog_y       = 0;         // -1 down / 0 / +1 up
+uint8_t  cmd_rx_once = 0;         // 유효 패킷을 한 번이라도 받았는지
+uint32_t last_cmd_ms = 0;         // 마지막 유효 패킷 수신 시각
+uint32_t chk_err     = 0;         // checksum 오류 개수 (디버깅용)
 
 // Temperature & Humidity Sensor
 int temperature = -1;          // 측정 온도, -1은 미측정 상태
@@ -160,8 +183,8 @@ uint32_t last_temp_time = 0;   // 마지막 온도 측정 시도 시간
 
 
 // TIM1 & counters
-volatile uint8_t tick_flag = 0;         // TIM1 ISR: set to 1 every 250 ms
-volatile uint32_t tick_count = 0;       // TIM1 ISR: +1 every 250 ms (reset on state entry -> time in state)
+volatile uint8_t tick_flag = 0;         // TIM1 ISR: set to 1 every 50 ms
+volatile uint32_t tick_count = 0;       // TIM1 ISR: +1 every 50 ms (reset on state entry -> time in state)
 
 // Night mode 
 uint32_t dark_start_time = 0;
@@ -185,7 +208,7 @@ uint8_t flagObstacle = 0;  // 장애물 감지 여부
 uint8_t flagStop     = 0;  // 비상 정지 여부
 uint8_t flagLink     = 0;  // Bluetooth 통신 상태
 uint8_t flagManual   = 0;  // 자동(0), 수동(1)
-uint8_t flagRestart  = 0;  // 재시작 요청 여부
+uint8_t flagRestart  = 0;  // HOLD 해제 가능 여부 (MCU2 mode != HOLD && link OK)
 
 
 // ============= Functions declaration =============
@@ -244,7 +267,7 @@ void setup(void){
     JADC_trigger_init(TIM4, 10, ADC_RISE); 
 
 
-    // TIM1: main loop tick (250ms)
+    // TIM1: main loop tick (50 ms)
     TIM_UI_init_ms(TIM1, 50) ;   
 
     // Button Initialization 
@@ -456,7 +479,7 @@ void nextState(uint8_t flagInit, uint8_t flagLight, uint8_t flagNight, uint8_t f
         return;
     }
 
-    // HOLD: Wait for restart
+    // HOLD: MCU2가 HOLD를 풀어 줄 때까지 대기 (해제 판단은 MCU2 System FSM)
     if(state == HOLD && !flagRestart) return;
 
     // Priority 2: Overheat protection
@@ -500,7 +523,7 @@ void nextState(uint8_t flagInit, uint8_t flagLight, uint8_t flagNight, uint8_t f
         break;
 
         case HOLD:
-            if(flagRestart) state = INIT;
+            if(flagRestart) state = INIT;   // mode != HOLD && link OK -> 초기 자세부터 다시 시작
         break;
 
         case STOW_POS:
@@ -558,7 +581,7 @@ void output(void){
     // Send status data to MCU 2
     static uint32_t last_status_time = 0;
     
-    if(msTicks - last_status_time >= 250){
+    if(msTicks - last_status_time >= STATUS_PERIOD_MS){
         last_status_time = msTicks;
         sendStatus();
 } 
@@ -651,6 +674,8 @@ int calibrateCds(void){
             sum[i] += cds_raw[i];
         }
 
+        if(n % 2 == 1) sendStatus();   // 보정(약 1.6 s) 중에도 100 ms마다 STAT 송신 -> MCU2 LINK_LOST 방지
+
         delay_ms(CALIB_DT);
     }
 
@@ -688,24 +713,14 @@ void trackLight(void){
     // Check sensor conditions
     if(cds_dark) return;
 
-    // Proportional control
-    int32_t step_x = error_x / 2;
-    int32_t step_y = error_y / 2;
-
-    // Limit movement speed
-    if     (step_x >  90) step_x =  90;
-    else if(step_x < -90) step_x = -90;
-
-    if     (step_y >  90) step_y =  90;
-    else if(step_y < -90) step_y = -90;
-
+    // Rule-based control: deadband 밖이면 고정 step(TRACK_STEP)만 이동 (비례 제어 X)
     // Pan control
-    if(error_x > CDS_DB || error_x < -CDS_DB)
-        pan_pulse += PAN_LEFT_SIGN * step_x;
+    if     (error_x >  CDS_DB) pan_pulse += PAN_LEFT_SIGN * TRACK_STEP;  // 왼쪽이 더 밝음
+    else if(error_x < -CDS_DB) pan_pulse -= PAN_LEFT_SIGN * TRACK_STEP;  // 오른쪽이 더 밝음
 
     // Tilt control
-    if(error_y > CDS_DB || error_y < -CDS_DB)
-        tilt_pulse += TILT_UP_SIGN * step_y;
+    if     (error_y >  CDS_DB) tilt_pulse += TILT_UP_SIGN * TRACK_STEP;  // 위쪽이 더 밝음
+    else if(error_y < -CDS_DB) tilt_pulse -= TILT_UP_SIGN * TRACK_STEP;  // 아래쪽이 더 밝음
 
     // Limit pulse width
     if     (pan_pulse > 2500) pan_pulse = 2500;
@@ -741,30 +756,15 @@ void scanLight(void){
     PWM_pulsewidth_us(SERVO_PAN, pan_pulse);
 }
 
-// manualControl(): Manual panel control using keyboard inputs
+// manualControl(): Manual panel control using jog direction from MCU2
 void manualControl(void){
 
-    switch(key_cmd){
+    // jog_x, jog_y의 부호(sign)만 보고 고정 step(JOG_STEP)만큼 이동
+    if     (jog_x < 0) pan_pulse += PAN_LEFT_SIGN * JOG_STEP;   // 왼쪽 이동
+    else if(jog_x > 0) pan_pulse -= PAN_LEFT_SIGN * JOG_STEP;   // 오른쪽 이동
 
-        case 'A':
-            pan_pulse += PAN_LEFT_SIGN * 40;  // 왼쪽 이동
-        break;
-
-        case 'D':
-            pan_pulse -= PAN_LEFT_SIGN * 40;  // 오른쪽 이동
-        break;
-
-        case 'W':
-            tilt_pulse += TILT_UP_SIGN * 40;  // 위쪽 이동
-        break;
-
-        case 'S':
-            tilt_pulse -= TILT_UP_SIGN * 40;  // 아래쪽 이동
-        break;
-
-        default:
-        break;
-    }
+    if     (jog_y > 0) tilt_pulse += TILT_UP_SIGN * JOG_STEP;   // 위쪽 이동
+    else if(jog_y < 0) tilt_pulse -= TILT_UP_SIGN * JOG_STEP;   // 아래쪽 이동
 
     // Limit pulse width
     if     (pan_pulse > 2500) pan_pulse = 2500;
@@ -777,7 +777,9 @@ void manualControl(void){
     PWM_pulsewidth_us(SERVO_PAN, pan_pulse);
     PWM_pulsewidth_us(SERVO_TILT, tilt_pulse);
 
-    key_cmd = 0;  // 방향 명령 초기화
+    // 받은 jog는 한 번만 사용 (다음 CMD 패킷이 올 때까지 계속 움직이지 않도록)
+    jog_x = 0;
+    jog_y = 0;
 }
 
 // moveServoSmooth(): Gradually move toward target position
@@ -900,110 +902,109 @@ void displayState(void){
     }
 }
 
-// receiveCommand(): Process commands from MCU 2
+// receiveCommand(): Parse CMD packets from MCU 2 and update FSM input flags
+// byte-by-byte FSM : WAIT_STX -> WAIT_ID -> DATA -> CHK (MCU2 parse_rx()와 같은 구조)
 void receiveCommand(void){
+    enum { P_STX, P_ID, P_DATA, P_CHK };
+    static uint8_t pstate = P_STX;
+    static uint8_t pbuf[CMD_LEN];
+    static uint8_t pidx = 0, chk = 0;
 
-    flagRestart = 0;
-    key_cmd = 0;
+    // Buffer overflow check: 쌓인 바이트를 버리고 다음 STX부터 다시 동기화
+    // (flagStop을 latch하지 않음 -> 다음 유효 패킷이 오면 정상 복귀)
+    __disable_irq();
+    if(rx_overflow){
+        rx_overflow = 0;
+        rx_tail = rx_head;
+        pstate = P_STX;
+    }
+    __enable_irq();
 
     // Read received data
     while(rx_tail != rx_head){
 
-        uint8_t data = rx_buffer[rx_tail];
-        rx_tail = (rx_tail + 1) % 32;
+        uint8_t c = rx_buffer[rx_tail];
+        rx_tail = (rx_tail + 1) % RX_BUF_SIZE;
 
-        switch(data){
-
-            case 'P':
-            case 'Q':
-                flagRain = (data == 'P'); // 빗물 감지 여부
-                rain_received = 1;
-                last_rain_time = msTicks;
+        switch(pstate){
+            case P_STX:
+                if(c == PKT_STX) pstate = P_ID;
                 break;
 
-            case 'O':
-            case 'N':
-                flagObstacle = (data == 'O'); // 장애물 감지 여부
-                obs_received = 1;
-                last_obs_time = msTicks;
-                if(flagObstacle) flagRestart = 0;
+            case P_ID:
+                if(c == ID_CMD){ chk = c; pidx = 0; pstate = P_DATA; }
+                else pstate = (c == PKT_STX) ? P_ID : P_STX;   // 모르는 ID -> 다시 STX 찾기
                 break;
 
-            case 'M':
-                flagManual = !flagManual; // 자동/수동 전환
-                key_cmd = 0;
+            case P_DATA:
+                pbuf[pidx++] = c;
+                chk ^= c;
+                if(pidx >= CMD_LEN) pstate = P_CHK;
                 break;
 
-            case 'X':
-                flagStop = 1;       // 비상 정지
-                flagRestart = 0;
-                key_cmd = 0;
-                break;
-
-            case 'R':
-                flagRestart = 1;    // 재시작 요청
-                break;
-
-            case 'W':
-            case 'A':
-            case 'S':
-            case 'D':
-                key_cmd = data;     // 방향 명령 저장
+            case P_CHK:
+                if(c == chk && pbuf[0] <= CMD_HOLD){           // valid packet
+                    cmd_mode = pbuf[0];
+                    jog_x    = (int8_t)pbuf[1];   // 0xFF -> -1
+                    jog_y    = (int8_t)pbuf[2];
+                    last_cmd_ms = msTicks;
+                    cmd_rx_once = 1;
+                }
+                else chk_err++;                                 // 깨진 패킷은 버림
+                pstate = P_STX;
                 break;
         }
     }
 
-    // Communication check
-    flagLink = rain_received && obs_received &&
-               (msTicks - last_rain_time <= 2000) &&
-               (msTicks - last_obs_time <= 2000);
+    // Communication check: 500 ms 안에 유효 패킷을 받았는가
+    flagLink = cmd_rx_once && (msTicks - last_cmd_ms <= LINK_TIMEOUT_MS);
 
-    // Buffer overflow check
-    __disable_irq();
-    if(rx_overflow){
-        rx_overflow = 0;
-        flagStop = 1;
-        flagRestart = 0;
-        rx_tail = rx_head;
-        rain_received = 0;
-        obs_received = 0;
-        flagLink = 0;
+    // cmd_mode -> FSM input flags (판단은 MCU2, MCU1은 mode를 flag로 번역만)
+    flagManual   = flagLink && (cmd_mode == CMD_JOG);
+    flagRain     = flagLink && (cmd_mode == CMD_STOW);
+    flagStop     = flagLink && (cmd_mode == CMD_HOLD);
+    flagObstacle = 0;                       // 장애물은 MCU2가 HOLD에 합쳐서 보냄
+    flagRestart  = flagLink && (cmd_mode != CMD_HOLD);   // HOLD 해제 조건
+
+    // Safety check: MANUAL이 아니면 jog 무시
+    if(!flagManual || flagTemp){
+        jog_x = 0;
+        jog_y = 0;
     }
-    __enable_irq();
-
-    // Restart condition
-    if(flagRestart && flagLink && !flagObstacle)
-        flagStop = 0;
-    else
-        flagRestart = 0;
-
-    // Safety check
-    if(!flagManual || !flagLink || flagStop ||
-       flagObstacle || flagRain || flagTemp)
-        key_cmd = 0;
 }
 
-// sendStatus(): Send current system status to MCU 2
+// sendStatus(): Send STAT packet to MCU 2
+// [STX | 'S' | state | pan | tilt | temp | V | CHK] = 8 bytes, 9600 bps -> about 8.3 ms (blocking)
 void sendStatus(void){
 
-    char tx_buffer[64];
+    uint8_t pkt[3 + STAT_LEN];
 
-    // Convert pulse width to angle
-    int32_t pan_angle = (pan_pulse - 500) * 180 / 2000;
+    // Convert pulse width to angle (500~2500 us -> 0~180 deg)
+    int32_t pan_angle  = (pan_pulse  - 500) * 180 / 2000;
     int32_t tilt_angle = (tilt_pulse - 500) * 180 / 2000;
 
+    if     (pan_angle  < 0)   pan_angle  = 0;
+    else if(pan_angle  > 180) pan_angle  = 180;
+    if     (tilt_angle < 0)   tilt_angle = 0;
+    else if(tilt_angle > 180) tilt_angle = 180;
+
+    // Temperature: 미측정(-1)이면 0
+    int32_t temp = temperature;
+    if     (temp < 0)   temp = 0;
+    else if(temp > 255) temp = 255;
+
     // Create status packet
-    int len = snprintf(tx_buffer, sizeof(tx_buffer),
-                       "STATE=%d,PAN=%ld,TILT=%ld,TEMP=%d\r\n",
-                       (int)state,
-                       (long)pan_angle,
-                       (long)tilt_angle,
-                       temperature);
+    pkt[0] = PKT_STX;
+    pkt[1] = ID_STAT;
+    pkt[2] = (uint8_t)state;
+    pkt[3] = (uint8_t)pan_angle;
+    pkt[4] = (uint8_t)tilt_angle;
+    pkt[5] = (uint8_t)temp;
+    pkt[6] = 0;                     // V*10 : 태양광 패널 없음 -> 0
+    pkt[7] = pkt[1] ^ pkt[2] ^ pkt[3] ^ pkt[4] ^ pkt[5] ^ pkt[6];
 
     // Send status packet
-    if(len > 0 && len < sizeof(tx_buffer)){
-        USART1_write((uint8_t*)tx_buffer, len);
-    }
+    USART1_write(pkt, sizeof(pkt));
 }
 
 
@@ -1011,7 +1012,7 @@ void sendStatus(void){
 //  Timer Interrupt Service Routine 
 //==================================================================
 
-// TIM1 update: 250 ms system tick
+// TIM1 update: 50 ms system tick
 void TIM1_UP_TIM10_IRQHandler(void){
     if(is_UIF(TIM1)){           // Check UIF(update interrupt flag)
         tick_flag = 1;
@@ -1058,7 +1059,7 @@ void USART1_IRQHandler(void){
     if(is_USART1_RXNE()){
 
         uint8_t data = USART1_read();
-        uint8_t next = (rx_head + 1) % 32;
+        uint8_t next = (rx_head + 1) % RX_BUF_SIZE;
 
         if(next != rx_tail){
             rx_buffer[rx_head] = data;

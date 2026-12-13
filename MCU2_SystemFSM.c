@@ -107,8 +107,8 @@ volatile uint8_t _50ms_flag = 0;
 
 volatile uint8_t flag_flag = 0;
 volatile uint8_t key_flag = 0;      // sets 1 when detecting keyboard press
-uint8_t jog_x = 0;
-uint8_t jog_y = 0;
+int8_t jog_x = 0;
+int8_t jog_y = 0;
 
 volatile uint8_t flag_mode = 0;
 volatile uint8_t flag_stop = 0;
@@ -200,7 +200,7 @@ void setup(void){
     GPIO_init(LINK_LED, OUTPUT);    GPIO_write(LINK_LED, LOW); 
 
     // ICAP
-    ICAP_init(OBST_ECHO, IC_2);
+    ICAP_init(OBST_ECHO, IC_RISE);
     ICAP_ICn_init(OBST_ECHO, IC_FALL, IC_2);
     ICAP_tick(OBST_ECHO, OBST_TICK_US);         // call last
     NVIC_SetPriority(TIM1_CC_IRQn, 2);  // TIM1은 update와 capture가 IRQ 번호가 다름.
@@ -239,7 +239,7 @@ int main(void){
             _50ms_flag = 0;
         
             handle_key();
-            read__rainADC();
+            read_rainADC();
             update_obstacle();
             parse_rx();
 
@@ -255,6 +255,7 @@ int main(void){
                 __enable_irq();
 
             // ------ 2) input -----------
+                update_link();
                 update_rain();    // rain_wet
 
 
@@ -285,12 +286,19 @@ int main(void){
 // nextState(): state transition only (no output here)
 void nextState(uint8_t flag_mode, uint8_t flag_stop, uint8_t flag_release){
 
+    // 1) E_STOP : button or obstacle, from any state. latched (해제는 case E_STOP에서만)
     if(state != E_STOP && (flag_stop || obst_flag)) {
         state = E_STOP ;
         return;
     }
+    // 2) RAIN_STOW : 비가 오면 E_STOP 아닌 모든 상태에서 진입 (LINK_LOST보다 높음)
     if(state != E_STOP && state != RAIN_STOW && rain_wet) {
         state = RAIN_STOW;
+        return;
+    }
+    // 3) LINK_LOST : 평상시 모드(AUTO/MANUAL)에서만 진입
+    if((state == AUTO || state == MANUAL) && !link_ok){
+        state = LINK_LOST;
         return;
     }
 
@@ -467,7 +475,7 @@ void update_obstacle(void)
     }
     else obst_cnt = 0;
 
-    if(obst_cnt > OBST_N)           obst_flag = 1;    // N(2)번 연속 가까우면 flag 세움
+    if(obst_cnt >= OBST_N)           obst_flag = 1;    // N(2)번 연속 가까우면 flag 세움
     else if(dist_cm > OBST_OFF_CM)  obst_flag = 0;  // 멀어지면 해제
 }
 

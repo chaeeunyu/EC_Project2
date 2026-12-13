@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>Pan-Tilt 태양광 추적기 폼보드 조립 매뉴얼</title><style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'Malgun Gothic','NanumGothic','Apple SD Gothic Neo',sans-serif; color:#222; font-size: 11.5pt; }
+h1 { font-size: 22pt; margin: 0 0 4px; } h2 { font-size: 16pt; margin: 0 0 6px; }
+.sub { color:#555; margin-bottom: 10px; }
+.step { page-break-after: always; }
+.num { display:inline-block; background:#111; color:#fff; border-radius:50%; width:34px; height:34px; line-height:34px; text-align:center; margin-right:8px; font-size:15pt;}
+.b { display:inline-block; color:#fff; font-weight:bold; border-radius:12px; padding:1px 9px; margin:1px 2px; font-size:10.5pt; }
+.use { margin: 4px 0 8px; } img.fig { width:100%; border:1px solid #ddd; border-radius:6px; }
+.chk { background:#fff8e1; border-left:5px solid #f4a261; padding:6px 10px; margin-top:8px; }
+.lg { display:inline-block; margin:3px 14px 3px 0; } .lg i { display:inline-block; width:22px; height:14px; border:2px solid; border-radius:3px; vertical-align:middle; margin-right:5px; }
+table { border-collapse: collapse; width:100%; font-size:10.5pt; } td, th { border:1px solid #ccc; padding:3px 6px; text-align:left; }
+ol { margin: 6px 0; padding-left: 22px; } li { margin: 3px 0; }
+code { background:#f1f3f5; padding:0 4px; border-radius:3px; }
+</style></head><body>
+<div class="step"><h1>Pan-Tilt 태양광 추적기 — 폼보드 조립 매뉴얼</h1>
+<div class="sub">2026-12-12 개정 · 폼보드 5 mm (가림막도 폼보드 <b>ㄱ자</b>, <b>본체 옆 별도 스탠드</b>) · SG90 ×3 · GL5537 ×4 · 단계마다 그림 1장. <b>같은 색 = 같은 부품 그룹</b>(재단도·조립도·센서도 모두 동일).</div>
+<h2>색 범례 (Color legend)</h2><div><span class="lg"><i style="background:#f4a261;border-color:#9c4a1a"></i>베이스 박스</span><span class="lg"><i style="background:#ffd166;border-color:#9a7400"></i>회전판</span><span class="lg"><i style="background:#90be6d;border-color:#3d6b1f"></i>타워</span><span class="lg"><i style="background:#4cc9a6;border-color:#16705a"></i>팔·와셔</span><span class="lg"><i style="background:#8ecae6;border-color:#1f6a8c"></i>헤드판</span><span class="lg"><i style="background:#c3a6e0;border-color:#5e3c8a"></i>십자 칸막이</span><span class="lg"><i style="background:#ffafcc;border-color:#b23a68"></i>가림막 판(폼보드)</span><span class="lg"><i style="background:#c9cdd2;border-color:#495057"></i>가림막 스탠드</span><span class="lg"><i style="background:#5b7db1;border-color:#1d3557"></i>서보 SG90</span><span class="lg"><i style="background:#f9c74f;border-color:#7a4f01"></i>LDR·LM35·전선</span></div>
+<h2 style="margin-top:12px">부품표 (Part list)</h2>
+<table><tr><th>번호</th><th>이름</th><th>크기 (mm)</th><th>수량</th><th>단계</th></tr>
+<tr><td><span class="b" style="background:#9c4a1a">B1</span></td><td>베이스 바닥</td><td>80×80</td><td>1</td><td>2</td></tr>
+<tr><td><span class="b" style="background:#9c4a1a">B2</span></td><td>베이스 윗판 (pan 서보 창)</td><td>80×80</td><td>1</td><td>3</td></tr>
+<tr><td><span class="b" style="background:#9c4a1a">B3</span> <span class="b" style="background:#9c4a1a">B4</span></td><td>앞벽 / 뒷벽 (B4에 선 구멍)</td><td>80×46</td><td>각 1</td><td>2</td></tr>
+<tr><td><span class="b" style="background:#9c4a1a">B5</span> <span class="b" style="background:#9c4a1a">B6</span></td><td>옆벽</td><td>70×46</td><td>각 1</td><td>2</td></tr>
+<tr><td><span class="b" style="background:#9c4a1a">K</span></td><td>받침(skid)</td><td>8×8</td><td>3</td><td>4</td></tr>
+<tr><td><span class="b" style="background:#9a7400">T1</span></td><td>회전판 (가운데 Ø5)</td><td>Ø60</td><td>1</td><td>4</td></tr>
+<tr><td><span class="b" style="background:#3d6b1f">P1</span> <span class="b" style="background:#3d6b1f">P2</span> <span class="b" style="background:#3d6b1f">P3</span></td><td>타워 왼쪽(Ø3) / 오른쪽(tilt 창) / 앞판</td><td>30×75</td><td>각 1</td><td>5</td></tr>
+<tr><td><span class="b" style="background:#3d6b1f">G</span></td><td>타워 보강</td><td>20×20 삼각</td><td>2</td><td>5</td></tr>
+<tr><td><span class="b" style="background:#1f6a8c">H1</span></td><td>헤드판 (LDR 구멍 8개)</td><td>70×70</td><td>1</td><td>6~7</td></tr>
+<tr><td><span class="b" style="background:#5e3c8a">D1</span> <span class="b" style="background:#5e3c8a">D2</span></td><td>십자 칸막이 (홈 5×10)</td><td>50×20</td><td>각 1</td><td>6</td></tr>
+<tr><td><span class="b" style="background:#16705a">A1</span> <span class="b" style="background:#16705a">A2</span></td><td>팔 오른쪽(혼, Ø5) / 왼쪽(Ø3)</td><td>16×35</td><td>각 1</td><td>8</td></tr>
+<tr><td><span class="b" style="background:#16705a">W1</span></td><td>와셔</td><td>Ø14</td><td>1</td><td>8</td></tr>
+<tr><td><span class="b" style="background:#b23a68">V2</span></td><td>가림막 앞판 (폼보드)</td><td>90×85</td><td>1</td><td>10</td></tr>
+<tr><td><span class="b" style="background:#b23a68">V3</span></td><td>가림막 윗판 (A3 밖, 다른 조각)</td><td>90×45</td><td>1</td><td>10</td></tr>
+<tr><td><span class="b" style="background:#b23a68">V4</span></td><td>가림막 모서리 보강(삼각)</td><td>15×15</td><td>2</td><td>10</td></tr>
+<tr><td><span class="b" style="background:#495057">S1</span> <span class="b" style="background:#495057">S2</span></td><td>스탠드 앞판(서보 창) / 뒷판(선 구멍)</td><td>30×110</td><td>각 1</td><td>9</td></tr>
+<tr><td><span class="b" style="background:#495057">S3</span> <span class="b" style="background:#495057">S4</span></td><td>스탠드 옆판</td><td>20×110</td><td>각 1</td><td>9</td></tr>
+<tr><td><span class="b" style="background:#495057">S5</span></td><td>스탠드 보강(삼각)</td><td>15×15</td><td>2</td><td>11</td></tr>
+<tr><td><span class="b" style="background:#495057">S0</span></td><td>공통 바닥판 (A3 밖, 다른 조각)</td><td>170×130</td><td>1</td><td>11</td></tr>
+<tr><td><span class="b" style="background:#1d3557">SG90</span></td><td>pan / tilt / 가림막 서보 + 동봉 혼 나사(M2×4~6)</td><td></td><td>3</td><td>0,3,5,9</td></tr>
+</table>
+<h2 style="margin-top:12px">고정 원칙</h2>
+<ul><li>나사는 <b>서보 동봉 혼 나사만</b> 씁니다: 혼을 서보 축에 고정하는 용도.</li>
+<li>혼 ↔ 부품: 글루, 또는 이쑤시개 + 글루. 서보 몸체: 날개(tab)를 글루.</li>
+<li>그 밖에 필요한 것: 글루건, 커터 + 쇠자, 연필, 이쑤시개/대나무 꼬치(Ø3), 철사 ≥1 mm (약 150 mm), 양면테이프, 마스킹·절연테이프, 무게추, 10 kΩ ×4 (예비 4.7k/22k), LM35, 점퍼선.</li></ul>
+</div>
+<div class="step"><h2><span class="num">0</span>서보 3개를 90°로 맞추기 (조립 전에 먼저!)</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#1d3557">SG90</span></div>
+
+<ol>
+<li><code>code/Servo_Center90.c</code>를 MCU1에 업로드합니다. PB5(pan)·PB4(tilt)·PC8(가림막) 세 핀에서 모두 1.5 ms 펄스(= 90°)가 나옵니다. 가림막 서보는 이제 본체가 아니라 <b>옆 스탠드</b>에 달리지만 핀(PC8)은 그대로입니다.</li>
+<li>서보 1개씩 연결: <b>갈색 = GND</b>(외부 5 V GND와 NUCLEO GND 공통), <b>빨강 = +5 V</b>, <b>주황 = 신호</b>(PB5 / PB4 / PC8 중 아무 핀).</li>
+<li>서보가 움직였다 멈추면 그 자리가 90°입니다. 혼(horn)은 아직 끼우지 말고, 서보 축에 <b>마스킹테이프로 "90°" 표시</b>만 해 두세요. 혼은 각 단계에서 방향을 맞춰 끼웁니다.</li>
+<li>전원이 켜진 서보는 손으로 돌리지 마세요(기어 손상).</li>
+</ol>
+<div class="chk">✔ 체크: 축에 붙인 표시가 3개 모두 있나요?</div></div>
+<div class="step"><h2><span class="num">1</span>자르기 (Cut)</h2>
+<img class="fig" src="01_cut_layout.svg">
+
+<ol>
+<li>재단 배치도대로 폼보드 5 mm에 연필로 그리고, 새 칼날 + 쇠자로 <b>2~3번에 나눠</b> 자릅니다.</li>
+<li>빨간 부분(서보 창, 구멍, 홈)도 이때 뚫습니다. 서보 창은 실물을 대보고 0.3~0.5 mm 여유.</li>
+<li>가림막 스탠드 S1~S5, 가림막 앞판 <b>V2</b>(90×85), 모서리 보강 <b>V4</b>도 <b>같은 폼보드</b>에서 자릅니다. 공통 바닥판 <b>S0</b>(170×130)과 윗판 <b>V3</b>(90×45)은 A3에 안 들어가니 다른 폼보드 조각에서.</li>
+<li>자른 부품마다 연필로 번호(B1, P2 …)를 써 두면 헷갈리지 않습니다.</li>
+</ol>
+<div class="chk">✔ 체크: T1 가운데와 A1의 혼 자리에 Ø5 구멍을 뚫었나요? S1 서보 창이 아래끝에서 94 높이(축 기준)인가요?</div></div>
+<div class="step"><h2><span class="num">2</span>베이스 박스</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#9c4a1a">B1</span> <span class="b" style="background:#9c4a1a">B3</span> <span class="b" style="background:#9c4a1a">B4</span> <span class="b" style="background:#9c4a1a">B5</span> <span class="b" style="background:#9c4a1a">B6</span></div>
+<img class="fig" src="step02.svg">
+
+<ol>
+<li>B1 위에 앞벽 B3, 뒷벽 B4를 세워 글루. B4의 선 구멍(16×10)이 <b>아래쪽</b>으로 오게.</li>
+<li>B5·B6을 B3과 B4 사이에 끼워 글루(맞댐 이음, butt joint).</li>
+<li>바닥 뒤쪽 구석에 무게추(동전·너트 30 g 이상)를 글루. 앞쪽은 pan 서보 자리라 비워 둡니다.</li>
+</ol>
+<div class="chk">✔ 체크: 윗면이 80×80, 높이 51(윗판 전)인가요? 모서리가 직각인가요?</div></div>
+<div class="step"><h2><span class="num">3</span>pan 서보 + 윗판 B2</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#9c4a1a">B2</span> <span class="b" style="background:#1d3557">SG90</span></div>
+<img class="fig" src="step03.svg">
+
+<ol>
+<li>pan 서보를 B2 창에 <b>아래에서 위로</b> 밀어 넣고, 날개(tab)를 B2 <b>아랫면</b>에 글루. 축이 판 중심에 와야 합니다.</li>
+<li>서보 선을 박스 안으로 넣어 B4 구멍으로 뺍니다.</li>
+<li>B2를 박스 위에 덮고 글루.</li>
+</ol>
+<div class="chk">✔ 체크: 서보 축이 B2 중심에 수직으로 서 있나요?</div></div>
+<div class="step"><h2><span class="num">4</span>받침 K + 회전판 T1</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#9c4a1a">K</span> <span class="b" style="background:#9a7400">T1</span></div>
+<img class="fig" src="step04.svg">
+
+<ol>
+<li>받침 K 3개를 B2 위 파란 점선 자리에 글루, 윗면에 매끈한 테이프. 높이는 T1과 <b>1 mm 틈</b>이 남게 깎습니다(실측).</li>
+<li>혼을 T1 아랫면 가운데(Ø5 구멍과 중심 일치)에 글루하고, 혼의 바깥 구멍에 이쑤시개 조각을 꽂아 T1까지 박은 뒤 글루.</li>
+<li>pan 서보가 90°인 상태에서, <b>T1의 점선(타워 자리)이 앞을 보게</b> 혼을 축에 끼우고 Ø5 구멍으로 혼 나사(M2)를 조입니다.</li>
+</ol>
+<div class="chk">✔ 체크: T1을 돌려 보면 받침에 닿지 않고 수평으로 도나요?</div></div>
+<div class="step"><h2><span class="num">5</span>타워 + tilt 서보</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#3d6b1f">P1</span> <span class="b" style="background:#3d6b1f">P2</span> <span class="b" style="background:#3d6b1f">P3</span> <span class="b" style="background:#3d6b1f">G</span> <span class="b" style="background:#1d3557">SG90</span></div>
+<img class="fig" src="step05.svg">
+
+<ol>
+<li>tilt 서보를 P2 창에 <b>안쪽에서</b> 밀어 넣고 날개를 P2 안쪽 면에 글루. 축이 바깥으로 나옵니다(축 높이 = P2 아래에서 62).</li>
+<li>P1·P3·P2를 ㄷ자로 붙입니다. 뒤는 열어 둡니다(선 통로).</li>
+<li>T1의 점선 자리 40×30에 타워를 세워 글루하고, 뒤쪽에 보강 G 2개.</li>
+</ol>
+<div class="chk">✔ 체크: P3(앞판)이 앞을 보나요? P1의 Ø3 구멍과 tilt 축이 같은 높이·같은 선 위에 있나요?</div></div>
+<div class="step"><h2><span class="num">6</span>센서 헤드 앞면: LDR + 십자 칸막이</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#1f6a8c">H1</span> <span class="b" style="background:#5e3c8a">D1</span> <span class="b" style="background:#5e3c8a">D2</span></div>
+<img class="fig" src="step06.svg">
+
+<ol>
+<li>H1에 LDR 다리 구멍 8개를 바늘/이쑤시개로 뚫습니다(중심 ±10, 다리 간격 ≈3.5).</li>
+<li>GL5537 4개를 앞에서 꽂아 머리가 판에 거의 닿게(1~2 mm).</li>
+<li>D1(위 홈)을 D2(아래 홈)에 끼워 +자를 만들고, 판 가운데에 글루. 칸막이와 판 앞면은 검정 매직/테이프로.</li>
+</ol>
+<div class="chk">✔ 체크: 앞에서 볼 때 위-왼쪽이 UL, 위-오른쪽이 UR, 아래-왼쪽이 LL, 아래-오른쪽이 LR입니다.</div></div>
+<div class="step"><h2><span class="num">7</span>헤드 뒷면: 배선 + LM35</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#1f6a8c">H1</span></div>
+<img class="fig" src="step07.svg">
+
+<ol>
+<li><b>뒤에서 보면 좌우가 바뀝니다.</b> 각 LDR의 한쪽 다리를 빨강 공통선(3.3 V)에 묶고, 다른 쪽 다리에 파랑 신호선 4가닥. 선 끝에 UL/UR/LL/LR 라벨.</li>
+<li>다리는 절연테이프/수축튜브로 감싸서 서로, 그리고 나중에 올 철사와 닿지 않게.</li>
+<li>LM35는 헤드 뒤 <b>아래쪽</b>에 금속 면이 판에 닿게 글루(위쪽이면 tilt를 올릴 때 타워와 부딪힘).</li>
+<li>가림막 서보는 헤드에 달지 않습니다(9단계 스탠드). 그래서 헤드가 가볍고, tilt 서보 부담이 줄어듭니다.</li>
+</ol>
+<div class="chk">✔ 체크: LDR 선 5가닥 + LM35 3가닥 = 8가닥, 라벨이 다 붙었나요?</div></div>
+<div class="step"><h2><span class="num">8</span>팔 A1·A2로 헤드 연결 (뒤에서 본 그림)</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#16705a">A1</span> <span class="b" style="background:#16705a">A2</span> <span class="b" style="background:#16705a">W1</span> <span class="b" style="background:#1f6a8c">H1</span></div>
+<img class="fig" src="step08.svg">
+
+<ol>
+<li>tilt 서보가 90°인 상태에서, A1이 <b>앞으로 수평</b>이 되게 혼을 A1에 글루 + 이쑤시개 → 축에 끼우고 Ø5 구멍으로 혼 나사.</li>
+<li>A2는 P1 바깥에 W1 와셔를 사이에 두고 이쑤시개(Ø3) 축으로 연결. 축 양 끝은 글루 한 방울로 빠짐 방지(A2와 축은 돌아야 하니 P1 쪽만 글루하지 말 것).</li>
+<li>A1·A2 앞끝을 H1 뒷면 양쪽에 글루. 축에서 헤드판 뒷면까지 25.</li>
+</ol>
+<div class="chk">✔ 체크: tilt 90°에서 헤드가 정면(수평)을 보나요? 손으로 살짝 들었을 때 좌우 팔이 같이 움직이나요?</div></div>
+<div class="step"><h2><span class="num">9</span>가림막 스탠드 박스 + 가림막 서보</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#495057">S1</span> <span class="b" style="background:#495057">S2</span> <span class="b" style="background:#495057">S3</span> <span class="b" style="background:#495057">S4</span> <span class="b" style="background:#495057">S5</span> <span class="b" style="background:#1d3557">SG90</span></div>
+<img class="fig" src="step09.svg">
+
+<ol>
+<li>가림막 서보를 S1의 서보 창에 <b>뒤에서</b> 밀어 넣고, 날개(tab)를 S1 뒷면에 글루. <b>축(shaft)이 앞(광원 쪽)</b>을 보고, 창의 <b>위쪽</b>에 오게 합니다(축 높이 = S1 아래끝에서 94).</li>
+<li>S1(앞)·S2(뒤, 선 구멍이 아래)·S3·S4(옆)를 30×30 사각 기둥으로 글루. 서보 선은 기둥 안으로 내려 S2 아래 구멍으로 뺍니다.</li>
+<li>보강 S5 2개는 11단계에서 기둥을 S0에 세울 때 양옆(왼쪽·오른쪽)에 붙입니다. 팔이 옆으로 도니까 <b>옆으로 넘어지는 힘</b>을 막는 위치입니다.</li>
+<li>사각 기둥(box)은 ㄷ자보다 비틀림(torsion)에 훨씬 강합니다. 폼보드 1겹이라도 충분합니다.</li>
+</ol>
+<div class="chk">✔ 체크: 기둥을 손으로 비틀어 봤을 때 흔들림이 없나요? 서보 축이 S1 앞면에서 수직으로 나와 있나요?</div></div>
+<div class="step"><h2><span class="num">10</span>ㄱ자 가림막(V2+V3) + 철사 팔</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#b23a68">V2</span> <span class="b" style="background:#b23a68">V3</span> <span class="b" style="background:#b23a68">V4</span> <span class="b" style="background:#495057">S1</span></div>
+<img class="fig" src="step10.svg">
+
+<ol>
+<li>먼저 가림막을 <b>ㄱ자</b>로 만듭니다: 윗판 V3(90×45)를 앞판 V2(90×85)의 <b>위 가장자리 뒷면</b>에 직각으로 글루(맞댐 이음). 안쪽 모서리 양 끝에 삼각 보강 V4 2개. V3는 헤드 쪽(뒤)으로 뻗어서 닫혔을 때 헤드 윗면을 덮습니다.</li>
+<li>철사(1 mm 이상)를 약 150 mm 자릅니다. 한쪽 끝 15 mm를 혼 바깥 구멍 2개에 꿰어 <b>꼬아서</b> 고정 + 글루 한 방울.</li>
+<li>혼에서 <b>35 mm</b> 곧게 → V2 <b>아래 가장자리를 따라 90 mm</b> → 끝 <b>15 mm를 위로 꺾어</b> V2 옆면(폼 단면)에 꽂습니다. 아래 가장자리는 글루로 붙이고 마스킹테이프로 한 번 더 감기.</li>
+<li>철사는 V2의 <b>뒷면(헤드 쪽)</b>, V3와 반대쪽 끝(아래 가장자리)에 붙입니다. 앞면은 광원 쪽이라 깔끔하게.</li>
+<li>가림막 서보가 <b>90°</b>인 상태에서 철사 팔이 <b>똑바로 위</b>를 향하게 혼을 축에 끼우고 혼 나사로 고정. 이게 <b>열림(open)</b>, 헤드 쪽으로 90° 내려온 게 <b>닫힘(close)</b>입니다. 판은 열림일 때 스탠드 <b>바깥쪽</b>에 서 있어야 합니다.</li>
+<li>폼보드는 겉이 종이라 글루건을 써도 되지만, 자른 단면(폼)은 녹을 수 있으니 글루를 몇 초 식혀서 씁니다.</li>
+</ol>
+<div class="chk">✔ 체크: V2와 V3가 직각인가요? 손으로 혼을 천천히 돌려(전원 끈 상태) 판이 위 ↔ 옆으로 90°만큼 부드럽게 움직이나요? 열림일 때 판이 헤드 쪽으로 기울지 않나요?</div></div>
+<div class="step"><h2><span class="num">11</span>공통 바닥판 S0에 본체 + 스탠드 배치</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#495057">S0</span> <span class="b" style="background:#9c4a1a">B1</span> <span class="b" style="background:#495057">S1</span> <span class="b" style="background:#495057">S5</span> <span class="b" style="background:#b23a68">V2</span></div>
+<img class="fig" src="04_stand_layout.svg">
+
+<ol>
+<li>본체 바닥 B1을 S0의 <b>왼쪽 끝·뒤 끝에서 10 mm 안쪽</b>에 글루(배치도 위 그림).</li>
+<li>pan 90°·tilt 90°(헤드 정면)으로 두고, 스탠드 기둥을 <b>본체 중심에서 오른쪽 65~95, 앞쪽 30~60</b> 자리에 세웁니다. 바로 붙이지 말고 먼저 <b>양면테이프로 임시 고정</b>.</li>
+<li>가림막을 손으로 닫아 보고: V2가 헤드 앞(z 97~167)을 다 덮는지, 칸막이 끝과 약 15 mm, <b>V3 밑면과 헤드 윗면이 약 8 mm</b> 떨어지는지 확인(배치도의 옆 단면) → 맞으면 기둥을 글루로 고정하고 양옆에 S5.</li>
+<li>pan을 0~180° 손으로 돌려 봐서 헤드가 스탠드에 닿지 않는지 확인(빨강 점선 원 = 헤드가 도는 범위).</li>
+</ol>
+<div class="chk">✔ 체크: 닫힘일 때 헤드 앞과 위가 다 가려지고 V3가 헤드에 안 닿나요? pan을 끝까지 돌려도 스탠드에 안 닿나요?</div></div>
+<div class="step"><h2><span class="num">12</span>완성 + 선 정리 + 첫 동작 확인</h2>
+<div class="use"><b>사용 부품</b> <span class="b" style="background:#495057">S0</span> <span class="b" style="background:#9c4a1a">B3</span> <span class="b" style="background:#9a7400">T1</span> <span class="b" style="background:#3d6b1f">P2</span> <span class="b" style="background:#1f6a8c">H1</span> <span class="b" style="background:#5e3c8a">D1</span> <span class="b" style="background:#b23a68">V2</span> <span class="b" style="background:#495057">S1</span></div>
+<img class="fig" src="step12.svg">
+
+<ol>
+<li>헤드 선 묶음(8가닥)은 헤드 뒤 → 타워 안쪽 → 뒤로 빼서 <b>여유 고리(slack loop)</b> → 브레드보드. pan이 0~180° 돌아도 당겨지지 않게.</li>
+<li>가림막 서보 선(3가닥)은 스탠드 뒤 S2 구멍 → 바로 브레드보드. 움직이는 부분을 안 지나서 꼬일 걱정이 없습니다.</li>
+<li>브레드보드: LDR 신호선마다 10 kΩ 저항을 GND로, 노드를 UL=PA0, UR=PA1, LL=PA4, LR=PB0에. 공통선은 3.3 V. LM35 출력은 PC4.</li>
+<li>서보 신호 pan=PB5, tilt=PB4, 가림막=PC8, 전원은 외부 5 V, GND 모두 공통.</li>
+<li>확인 1: <code>TEST_SWEEP 1</code>로 세 서보가 60°↔120°로 움직이는지. (가림막은 60°/120° 둘 다 반쯤 기운 위치라 안전)</li>
+<li>확인 2: LDR을 하나씩 손가락으로 가리고 어느 ADC 값이 떨어지는지 → 배선 순서 확인.</li>
+<li>확인 3: 가림막 닫힘 각도(0° 또는 180° 쪽)를 5°씩 바꿔 가며 V2가 헤드 앞에서 <b>수직</b>(V3는 수평)이 되는 펄스폭을 찾아 코드의 <code>SHADE_CLOSE_DEG</code>로 기록.</li>
+</ol>
+<div class="chk">✔ 체크: tilt를 천천히 올려 보고 부딪히기 직전 각도를 기록하세요(코드의 tilt 한계).</div></div>
+<div class="step"><h2>참고 A. 완성품을 뒤에서 본 모습 (선 경로)</h2><img class="fig" src="step12b.svg"></div>
+<div class="step"><h2>참고 B. 치수 (옆모습·앞모습)</h2><img class="fig" src="02_assembly.svg"></div>
+<div><h2>참고 C. 센서 헤드 상세 + 분압 회로</h2><img class="fig" src="03_sensor_head.svg"></div>
+</body></html>

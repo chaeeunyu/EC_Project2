@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="936" viewBox="0 0 1200 936" font-family="'Malgun Gothic','NanumGothic','Apple SD Gothic Neo',sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,2 L8,5 L0,8 z" fill="#c0392b"/></marker></defs><rect width="1200" height="936" fill="white"/><text x="18.0" y="24.0" font-size="17" fill="#111" text-anchor="start" font-weight="bold">③ GL5537 ×4 센서 헤드 — 2×2 배치 + 십자 칸막이(cross divider) + 배선(wiring)</text>
+<text x="18.0" y="42.0" font-size="12" fill="#444" text-anchor="start">단위 mm. UL/UR/LL/LR = '광원 쪽에서 헤드를 볼 때' 위-왼쪽/위-오른쪽/아래-왼쪽/아래-오른쪽. 핀은 설계 문서(MCU1)와 동일.</text>
+<text x="210.0" y="72.0" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">(a) 앞모습 — H1 헤드판 70×70</text>
+<rect x="42.0" y="84.0" width="336.0" height="336.0" rx="0.0" stroke="#111" fill="#a4d4eb" stroke-width="1.6"/>
+<rect x="198.0" y="132.0" width="24.0" height="240.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.2"/>
+<rect x="90.0" y="240.0" width="240.0" height="24.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.2"/>
+<circle cx="162.0" cy="204.0" r="12.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<circle cx="153.6" cy="204.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<circle cx="170.4" cy="204.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<text x="162.0" y="180.0" font-size="10" fill="#7a4f01" text-anchor="middle" font-weight="bold">UL → PA0</text>
+<circle cx="258.0" cy="204.0" r="12.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<circle cx="249.6" cy="204.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<circle cx="266.4" cy="204.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<text x="258.0" y="180.0" font-size="10" fill="#7a4f01" text-anchor="middle" font-weight="bold">UR → PA1</text>
+<circle cx="162.0" cy="300.0" r="12.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<circle cx="153.6" cy="300.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<circle cx="170.4" cy="300.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<text x="162.0" y="338.4" font-size="10" fill="#7a4f01" text-anchor="middle" font-weight="bold">LL → PA4</text>
+<circle cx="258.0" cy="300.0" r="12.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<circle cx="249.6" cy="300.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<circle cx="266.4" cy="300.0" r="1.5" stroke="#7a4f01" fill="#7a4f01" stroke-width="1.2"/>
+<text x="258.0" y="338.4" font-size="10" fill="#7a4f01" text-anchor="middle" font-weight="bold">LR → PB0</text>
+<line x1="162.0" y1="400.8" x2="258.0" y2="400.8" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="210.0" y="397.2" font-size="10" fill="#c0392b" text-anchor="middle">20 (중심 간격)</text>
+<line x1="358.8" y1="204.0" x2="358.8" y2="300.0" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="355.2" y="252.0" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 355.2 252.0)">20</text>
+<line x1="42.0" y1="108.0" x2="162.0" y2="108.0" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="102.0" y="104.4" font-size="10" fill="#c0392b" text-anchor="middle">25</text>
+<line x1="61.2" y1="132.0" x2="61.2" y2="372.0" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="57.6" y="252.0" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 57.6 252.0)">50</text>
+<text x="42.0" y="441.0" font-size="10.5" fill="#333" text-anchor="start">• LDR 중심 = 판 중심에서 (±10, ±10)</text>
+<text x="42.0" y="459.0" font-size="10.5" fill="#333" text-anchor="start">• 다리 구멍 2개, 간격 ≈3.5 (실물 다리에 맞춤)</text>
+<text x="42.0" y="477.0" font-size="10.5" fill="#333" text-anchor="start">• 칸막이 면 → LDR 가까운 끝 5, 먼 끝 10</text>
+<text x="42.0" y="495.0" font-size="10.5" fill="#333" text-anchor="start">• LDR 머리는 판 앞면에 거의 붙게(1~2 mm)</text>
+<text x="600.0" y="72.0" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">(b) 단면 — 칸막이 높이 h = 20 과 그림자(shadow)</text>
+<rect x="474.0" y="270.0" width="288.0" height="36.0" rx="0.0" stroke="#111" fill="#a4d4eb" stroke-width="1.4"/>
+<polygon points="600.0,126.0 528.0,270.0 600.0,270.0" stroke="none" fill="#bbbbbb" stroke-width="0"/>
+<rect x="600.0" y="126.0" width="36.0" height="144.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.4"/>
+<rect x="528.0" y="248.4" width="36.0" height="21.6" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1"/>
+<rect x="672.0" y="248.4" width="36.0" height="21.6" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1"/>
+<line x1="616.1" y1="93.8" x2="600.0" y2="126.0" stroke="#e09f3e" stroke-width="1.4"/>
+<line x1="652.1" y1="93.8" x2="636.0" y2="126.0" stroke="#e09f3e" stroke-width="1.4"/>
+<line x1="688.1" y1="93.8" x2="672.0" y2="126.0" stroke="#e09f3e" stroke-width="1.4"/>
+<line x1="600.0" y1="126.0" x2="528.0" y2="270.0" stroke="#e09f3e" stroke-width="1.2" stroke-dasharray="4,2"/>
+<text x="675.6" y="90.0" font-size="10" fill="#e09f3e" text-anchor="start">빛(light), θ</text>
+<line x1="740.4" y1="126.0" x2="740.4" y2="270.0" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="736.8" y="198.0" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 736.8 198.0)">h=20</text>
+<text x="517.2" y="237.6" font-size="9" fill="#7a4f01" text-anchor="middle">LL</text>
+<text x="718.8" y="237.6" font-size="9" fill="#7a4f01" text-anchor="middle">LR</text>
+<text x="450.0" y="330.0" font-size="10.5" fill="#333" text-anchor="start">빛이 θ만큼 비스듬하면 그림자 폭 = h·tanθ</text>
+<text x="450.0" y="348.0" font-size="10.5" fill="#333" text-anchor="start">θ ≈ 14° : 가까운 LDR이 그늘에 들기 시작 (tanθ = 5/20)</text>
+<text x="450.0" y="366.0" font-size="10.5" fill="#333" text-anchor="start">θ ≈ 27° : 한쪽 LDR이 완전히 그늘 (tanθ = 10/20)</text>
+<text x="450.0" y="384.0" font-size="10.5" fill="#c0392b" text-anchor="start">생각해볼 것: h를 30으로 올리면 감도(sensitivity)와 시야(FOV)는?</text>
+<text x="1020.0" y="72.0" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">(c) 칸막이 반턱 맞춤(half-lap joint)</text>
+<rect x="900.0" y="90.0" width="240.0" height="96.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.3"/>
+<rect x="1008.0" y="90.0" width="24.0" height="48.0" rx="0.0" stroke="#d62828" fill="white" stroke-width="1.3"/>
+<text x="1020.0" y="204.0" font-size="10" fill="#333" text-anchor="middle">D1: 위에서 홈 5×10</text>
+<rect x="900.0" y="228.0" width="240.0" height="96.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.3"/>
+<rect x="1008.0" y="276.0" width="24.0" height="48.0" rx="0.0" stroke="#d62828" fill="white" stroke-width="1.3"/>
+<text x="1020.0" y="342.0" font-size="10" fill="#333" text-anchor="middle">D2: 아래에서 홈 5×10</text>
+<text x="900.0" y="372.0" font-size="10" fill="#333" text-anchor="start">D1을 D2에 위에서 끼우면 높이 20인 +자.</text>
+<text x="900.0" y="390.0" font-size="10" fill="#333" text-anchor="start">판에 글루. 칸막이·판 앞면을 검정 매직이나</text>
+<text x="900.0" y="408.0" font-size="10" fill="#333" text-anchor="start">검정 테이프로 칠하면 반사(reflection)가 줄어듦.</text>
+<text x="42.0" y="546.0" font-size="12" fill="#111" text-anchor="start" font-weight="bold">(d) 뒷면 배선 — 3.3 V 공통 1가닥 + 신호 4가닥 = 5가닥</text>
+<rect x="42.0" y="570.0" width="252.0" height="252.0" rx="0.0" stroke="#111" fill="#a4d4eb" stroke-width="1.4"/>
+<text x="168.0" y="588.0" font-size="10" fill="#d62828" text-anchor="middle" font-weight="bold">뒤에서 보면 좌우가 바뀜!</text>
+<line x1="78.0" y1="624.0" x2="78.0" y2="850.8" stroke="#c0392b" stroke-width="1.8"/>
+<text x="132.0" y="645.6" font-size="9.5" fill="#7a4f01" text-anchor="middle" font-weight="bold">UR</text>
+<circle cx="125.7" cy="660.0" r="2.7" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<circle cx="138.3" cy="660.0" r="2.7" stroke="#1d6fd1" fill="#1d6fd1" stroke-width="1.2"/>
+<polyline points="125.7,660.0 125.7,681.6 78.0,681.6" stroke="#c0392b" fill="none" stroke-width="1.3"/>
+<circle cx="78.0" cy="681.6" r="2.4" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<text x="204.0" y="645.6" font-size="9.5" fill="#7a4f01" text-anchor="middle" font-weight="bold">UL</text>
+<circle cx="197.7" cy="660.0" r="2.7" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<circle cx="210.3" cy="660.0" r="2.7" stroke="#1d6fd1" fill="#1d6fd1" stroke-width="1.2"/>
+<polyline points="197.7,660.0 197.7,681.6 78.0,681.6" stroke="#c0392b" fill="none" stroke-width="1.3"/>
+<circle cx="78.0" cy="681.6" r="2.4" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<text x="132.0" y="717.6" font-size="9.5" fill="#7a4f01" text-anchor="middle" font-weight="bold">LR</text>
+<circle cx="125.7" cy="732.0" r="2.7" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<circle cx="138.3" cy="732.0" r="2.7" stroke="#1d6fd1" fill="#1d6fd1" stroke-width="1.2"/>
+<polyline points="125.7,732.0 125.7,753.6 78.0,753.6" stroke="#c0392b" fill="none" stroke-width="1.3"/>
+<circle cx="78.0" cy="753.6" r="2.4" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<text x="204.0" y="717.6" font-size="9.5" fill="#7a4f01" text-anchor="middle" font-weight="bold">LL</text>
+<circle cx="197.7" cy="732.0" r="2.7" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<circle cx="210.3" cy="732.0" r="2.7" stroke="#1d6fd1" fill="#1d6fd1" stroke-width="1.2"/>
+<polyline points="197.7,732.0 197.7,753.6 78.0,753.6" stroke="#c0392b" fill="none" stroke-width="1.3"/>
+<circle cx="78.0" cy="753.6" r="2.4" stroke="#c0392b" fill="#c0392b" stroke-width="1.2"/>
+<polyline points="138.3,660.0 138.3,667.2 222.0,667.2 222.0,850.8" stroke="#1d6fd1" fill="none" stroke-width="1.2"/>
+<polyline points="210.3,660.0 210.3,667.2 243.6,667.2 243.6,850.8" stroke="#1d6fd1" fill="none" stroke-width="1.2"/>
+<polyline points="138.3,732.0 138.3,739.2 265.2,739.2 265.2,850.8" stroke="#1d6fd1" fill="none" stroke-width="1.2"/>
+<polyline points="210.3,732.0 210.3,739.2 286.8,739.2 286.8,850.8" stroke="#1d6fd1" fill="none" stroke-width="1.2"/>
+<text x="78.0" y="865.2" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="bold">3.3V</text>
+<text x="247.2" y="865.2" font-size="9" fill="#1d6fd1" text-anchor="middle" font-weight="bold">UR UL LR LL</text>
+<text x="315.6" y="642.0" font-size="10" fill="#333" text-anchor="start">빨강: 각 LDR 한쪽 다리를</text>
+<text x="315.6" y="663.6" font-size="10" fill="#333" text-anchor="start">공통 3.3 V 선에 묶음</text>
+<text x="315.6" y="699.6" font-size="10" fill="#333" text-anchor="start">파랑: 나머지 다리 → 신호선</text>
+<text x="315.6" y="721.2" font-size="10" fill="#333" text-anchor="start">(선 끝에 UL/UR/LL/LR</text>
+<text x="315.6" y="742.8" font-size="10" fill="#333" text-anchor="start"> 마스킹테이프 라벨!)</text>
+<text x="315.6" y="778.8" font-size="10" fill="#333" text-anchor="start">다리는 수축튜브/절연테이프로</text>
+<text x="315.6" y="800.4" font-size="10" fill="#333" text-anchor="start">감싸서 서로 닿지 않게</text>
+<text x="42.0" y="901.2" font-size="10" fill="#333" text-anchor="start">선 묶음: 헤드 뒤 → 팔 → 타워 안쪽(뒤가 열림) → 아래 → pan 회전용 여유 고리 → 브레드보드</text>
+<text x="42.0" y="922.8" font-size="10" fill="#333" text-anchor="start">LM35 3가닥도 같은 묶음 (총 8가닥, 커넥터는 헤드 쪽이 아니라 브레드보드 쪽에). 가림막 서보 선은 스탠드에서 따로</text>
+<text x="600.0" y="546.0" font-size="12" fill="#111" text-anchor="start" font-weight="bold">(e) 채널마다 분압 회로(voltage divider) — R·노드는 브레드보드</text>
+<text x="630.0" y="576.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">3.3V</text>
+<line x1="630.0" y1="582.0" x2="630.0" y2="600.0" stroke="#111" stroke-width="1.2"/>
+<rect x="618.0" y="600.0" width="24.0" height="48.0" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<text x="648.0" y="630.0" font-size="9.5" fill="#7a4f01" text-anchor="start">LDR UL</text>
+<line x1="630.0" y1="648.0" x2="630.0" y2="678.0" stroke="#111" stroke-width="1.2"/>
+<circle cx="630.0" cy="663.0" r="3.0" stroke="#111" fill="#111" stroke-width="1.2"/>
+<line x1="630.0" y1="663.0" x2="690.0" y2="663.0" stroke="#111" stroke-width="1.2"/>
+<text x="693.0" y="667.5" font-size="10.5" fill="#1d6fd1" text-anchor="start" font-weight="bold">PA0</text>
+<rect x="621.0" y="678.0" width="18.0" height="42.0" rx="0.0" stroke="#111" fill="white" stroke-width="1.2"/>
+<text x="645.0" y="705.0" font-size="10" fill="#111" text-anchor="start">10kΩ</text>
+<line x1="630.0" y1="720.0" x2="630.0" y2="738.0" stroke="#111" stroke-width="1.2"/>
+<line x1="618.0" y1="738.0" x2="642.0" y2="738.0" stroke="#111" stroke-width="1.4"/>
+<text x="630.0" y="756.0" font-size="9" fill="#111" text-anchor="middle">GND</text>
+<line x1="666.0" y1="663.0" x2="666.0" y2="687.0" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="657.0" y1="687.0" x2="675.0" y2="687.0" stroke="#888" stroke-width="1"/>
+<line x1="657.0" y1="693.0" x2="675.0" y2="693.0" stroke="#888" stroke-width="1"/>
+<text x="675.0" y="714.0" font-size="8" fill="#888" text-anchor="middle">0.1µF</text>
+<text x="774.0" y="576.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">3.3V</text>
+<line x1="774.0" y1="582.0" x2="774.0" y2="600.0" stroke="#111" stroke-width="1.2"/>
+<rect x="762.0" y="600.0" width="24.0" height="48.0" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<text x="792.0" y="630.0" font-size="9.5" fill="#7a4f01" text-anchor="start">LDR UR</text>
+<line x1="774.0" y1="648.0" x2="774.0" y2="678.0" stroke="#111" stroke-width="1.2"/>
+<circle cx="774.0" cy="663.0" r="3.0" stroke="#111" fill="#111" stroke-width="1.2"/>
+<line x1="774.0" y1="663.0" x2="834.0" y2="663.0" stroke="#111" stroke-width="1.2"/>
+<text x="837.0" y="667.5" font-size="10.5" fill="#1d6fd1" text-anchor="start" font-weight="bold">PA1</text>
+<rect x="765.0" y="678.0" width="18.0" height="42.0" rx="0.0" stroke="#111" fill="white" stroke-width="1.2"/>
+<text x="789.0" y="705.0" font-size="10" fill="#111" text-anchor="start">10kΩ</text>
+<line x1="774.0" y1="720.0" x2="774.0" y2="738.0" stroke="#111" stroke-width="1.2"/>
+<line x1="762.0" y1="738.0" x2="786.0" y2="738.0" stroke="#111" stroke-width="1.4"/>
+<text x="774.0" y="756.0" font-size="9" fill="#111" text-anchor="middle">GND</text>
+<line x1="810.0" y1="663.0" x2="810.0" y2="687.0" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="801.0" y1="687.0" x2="819.0" y2="687.0" stroke="#888" stroke-width="1"/>
+<line x1="801.0" y1="693.0" x2="819.0" y2="693.0" stroke="#888" stroke-width="1"/>
+<text x="819.0" y="714.0" font-size="8" fill="#888" text-anchor="middle">0.1µF</text>
+<text x="918.0" y="576.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">3.3V</text>
+<line x1="918.0" y1="582.0" x2="918.0" y2="600.0" stroke="#111" stroke-width="1.2"/>
+<rect x="906.0" y="600.0" width="24.0" height="48.0" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<text x="936.0" y="630.0" font-size="9.5" fill="#7a4f01" text-anchor="start">LDR LL</text>
+<line x1="918.0" y1="648.0" x2="918.0" y2="678.0" stroke="#111" stroke-width="1.2"/>
+<circle cx="918.0" cy="663.0" r="3.0" stroke="#111" fill="#111" stroke-width="1.2"/>
+<line x1="918.0" y1="663.0" x2="978.0" y2="663.0" stroke="#111" stroke-width="1.2"/>
+<text x="981.0" y="667.5" font-size="10.5" fill="#1d6fd1" text-anchor="start" font-weight="bold">PA4</text>
+<rect x="909.0" y="678.0" width="18.0" height="42.0" rx="0.0" stroke="#111" fill="white" stroke-width="1.2"/>
+<text x="933.0" y="705.0" font-size="10" fill="#111" text-anchor="start">10kΩ</text>
+<line x1="918.0" y1="720.0" x2="918.0" y2="738.0" stroke="#111" stroke-width="1.2"/>
+<line x1="906.0" y1="738.0" x2="930.0" y2="738.0" stroke="#111" stroke-width="1.4"/>
+<text x="918.0" y="756.0" font-size="9" fill="#111" text-anchor="middle">GND</text>
+<line x1="954.0" y1="663.0" x2="954.0" y2="687.0" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="945.0" y1="687.0" x2="963.0" y2="687.0" stroke="#888" stroke-width="1"/>
+<line x1="945.0" y1="693.0" x2="963.0" y2="693.0" stroke="#888" stroke-width="1"/>
+<text x="963.0" y="714.0" font-size="8" fill="#888" text-anchor="middle">0.1µF</text>
+<text x="1062.0" y="576.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">3.3V</text>
+<line x1="1062.0" y1="582.0" x2="1062.0" y2="600.0" stroke="#111" stroke-width="1.2"/>
+<rect x="1050.0" y="600.0" width="24.0" height="48.0" rx="0.0" stroke="#7a4f01" fill="#ffd166" stroke-width="1.2"/>
+<text x="1080.0" y="630.0" font-size="9.5" fill="#7a4f01" text-anchor="start">LDR LR</text>
+<line x1="1062.0" y1="648.0" x2="1062.0" y2="678.0" stroke="#111" stroke-width="1.2"/>
+<circle cx="1062.0" cy="663.0" r="3.0" stroke="#111" fill="#111" stroke-width="1.2"/>
+<line x1="1062.0" y1="663.0" x2="1122.0" y2="663.0" stroke="#111" stroke-width="1.2"/>
+<text x="1125.0" y="667.5" font-size="10.5" fill="#1d6fd1" text-anchor="start" font-weight="bold">PB0</text>
+<rect x="1053.0" y="678.0" width="18.0" height="42.0" rx="0.0" stroke="#111" fill="white" stroke-width="1.2"/>
+<text x="1077.0" y="705.0" font-size="10" fill="#111" text-anchor="start">10kΩ</text>
+<line x1="1062.0" y1="720.0" x2="1062.0" y2="738.0" stroke="#111" stroke-width="1.2"/>
+<line x1="1050.0" y1="738.0" x2="1074.0" y2="738.0" stroke="#111" stroke-width="1.4"/>
+<text x="1062.0" y="756.0" font-size="9" fill="#111" text-anchor="middle">GND</text>
+<line x1="1098.0" y1="663.0" x2="1098.0" y2="687.0" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="1089.0" y1="687.0" x2="1107.0" y2="687.0" stroke="#888" stroke-width="1"/>
+<line x1="1089.0" y1="693.0" x2="1107.0" y2="693.0" stroke="#888" stroke-width="1"/>
+<text x="1107.0" y="714.0" font-size="8" fill="#888" text-anchor="middle">0.1µF</text>
+<text x="600.0" y="786.0" font-size="10.5" fill="#333" text-anchor="start">• 10 kΩ 5% ×4 (예비 4.7 kΩ / 22 kΩ): 실제 조명에서 ADC 값이 한쪽 끝에 몰리면 예비 저항으로 교체.</text>
+<text x="600.0" y="804.0" font-size="10.5" fill="#333" text-anchor="start">  4개 모두 같은 값으로. GND는 MCU1 GND와 공통. 0.1 µF는 선택(노이즈 감소), ADC 핀 가까이.</text>
+<text x="600.0" y="822.0" font-size="10.5" fill="#333" text-anchor="start">• 반드시 3.3 V에 연결(5 V면 ADC 입력 범위 초과 가능). 밝을수록 노드 전압↑ → ADC 값↑.</text>
+<text x="600.0" y="840.0" font-size="10.5" fill="#333" text-anchor="start">• 설계 문서엔 'GL5528 계열'로 적혀 있음 → GL5537도 같은 회로, 저항 범위만 다름(R 선택 시 실측).</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxYWYxZThlYy04ZGRjLTRhYWMtODdkMC0xZmZmYWFlODAzMTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBW8w+N1vqrqOaSCr/bF6xMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNWUxMjY3MC02MzljLTRlNDgtODY5MC00MzVjYmY2MzdlYTFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLK9/wrh+EBJd85JEIYWJQQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtMptQ0ORQL3lIAEJq0PFR14spzBPp/8aD4rtZGvESqukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHgJdD1GaPjSztNprUkSvrsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGjUZL8ORFjW6jTxLA70tiekLunC3aRjzqC5nrj+CuY2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUw3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFhZjFlOGVjLThkZGMtNGFhYy04N2QwLTFmZmZhYWU4MDMxMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFmOWQxY2JhLWZhMzYtNDhlMC1hNDBmLTQ5OGJiMTY2MzFjZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC0ym1DQ5FAveUgAQmrQ8VHXiynME+n/xoPiu1ka8RKq6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggzJCpw+NCHKlz9CgiOSrAw9pQpR21BS+eIIKMmrhXSbyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFOP8R9pkdQ1SbraZBGcXutxzIBrtzA4jxRMQuUuAH0N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMYDSdlmGG9t0dy/zcrxFCmyX0Bc6oNScUuemCuToVPVoLT5LfRoP2nu30gLnpB060gmT9ECEKb401GpQ7uZ5lU=</c2pa:manifest></metadata></svg>

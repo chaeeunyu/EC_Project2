@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1154" height="954" viewBox="0 0 1154 954" font-family="'Malgun Gothic','NanumGothic','Apple SD Gothic Neo',sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,2 L8,5 L0,8 z" fill="#c0392b"/></marker></defs><rect width="1154" height="954" fill="white"/><text x="31.2" y="23.4" font-size="17" fill="#111" text-anchor="start" font-weight="bold">① 재단 배치도 (Cut layout) — 폼보드 5 mm, A3(297×420) 한 장 + 공통 바닥판 S0(다른 조각)</text>
+<text x="31.2" y="41.6" font-size="12" fill="#444" text-anchor="start">단위 mm · 치수는 바깥 치수 · 같은 색 = 같은 부품 그룹(조립 매뉴얼과 동일). 큰 판이면 한 귀퉁이에 이대로 배치.</text>
+<rect x="31.2" y="62.4" width="1092.0" height="772.2" rx="0.0" stroke="#999" fill="none" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="1118.0" y="829.4" font-size="11" fill="#999" text-anchor="end">A3 297 × 420</text>
+<rect x="57.2" y="93.6" width="208.0" height="208.0" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="161.2" y="210.6" font-size="10.5" fill="#333" text-anchor="middle">베이스 바닥(bottom)</text>
+<line x1="57.2" y1="88.9" x2="265.2" y2="88.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="161.2" y="85.8" font-size="10" fill="#c0392b" text-anchor="middle">80</text>
+<line x1="52.5" y1="93.6" x2="52.5" y2="301.6" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="49.4" y="197.6" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 49.4 197.6)">80</text>
+<rect x="291.2" y="93.6" width="208.0" height="208.0" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="395.2" y="210.6" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="291.2" y1="88.9" x2="499.2" y2="88.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="395.2" y="85.8" font-size="10" fill="#c0392b" text-anchor="middle">80</text>
+<line x1="286.5" y1="93.6" x2="286.5" y2="301.6" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="283.4" y="197.6" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 283.4 197.6)">80</text>
+<text x="408.2" y="117.0" font-size="10.5" fill="#333" text-anchor="middle">베이스 윗판(top)</text>
+<rect x="379.6" y="181.3" width="59.8" height="32.5" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<circle cx="395.2" cy="197.6" r="2.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="395.2" y="171.6" font-size="9.5" fill="#d62828" text-anchor="middle">서보 창 23×12.5</text>
+<text x="395.2" y="241.8" font-size="9.5" fill="#d62828" text-anchor="middle">축(shaft) = 판 중심</text>
+<rect x="384.8" y="254.8" width="20.8" height="20.8" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="443.3" y="153.4" width="20.8" height="20.8" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="326.3" y="153.4" width="20.8" height="20.8" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="395.2" y="291.2" font-size="9" fill="#1d6fd1" text-anchor="middle">파란 점선 = 받침(skid) 접착 위치</text>
+<line x1="379.6" y1="222.3" x2="395.2" y2="222.3" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="387.4" y="219.2" font-size="9" fill="#c0392b" text-anchor="middle">6</text>
+<circle cx="603.2" cy="171.6" r="78.0" stroke="#111" fill="#ffeaba" stroke-width="1.6"/>
+<circle cx="603.2" cy="171.6" r="6.5" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="603.2" y="192.4" font-size="10" fill="#333" text-anchor="middle">회전판(turntable) Ø60</text>
+<text x="603.2" y="161.2" font-size="8.5" fill="#d62828" text-anchor="middle">Ø5 (혼 나사용)</text>
+<rect x="564.2" y="132.6" width="78.0" height="78.0" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="603.2" y="226.2" font-size="9" fill="#1d6fd1" text-anchor="middle">점선: 타워 자리 40×30</text>
+<line x1="525.2" y1="88.9" x2="681.2" y2="88.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="603.2" y="85.8" font-size="10" fill="#c0392b" text-anchor="middle">Ø60</text>
+<rect x="712.4" y="93.6" width="182.0" height="182.0" rx="0.0" stroke="#111" fill="#cce7f3" stroke-width="1.6"/>
+<text x="803.4" y="197.6" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="712.4" y1="88.9" x2="894.4" y2="88.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="803.4" y="85.8" font-size="10" fill="#c0392b" text-anchor="middle">70</text>
+<line x1="707.7" y1="93.6" x2="707.7" y2="275.6" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="704.6" y="184.6" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 704.6 184.6)">70</text>
+<text x="803.4" y="109.2" font-size="9.5" fill="#111" text-anchor="middle" font-weight="bold">H1 헤드판(head plate) — 앞면에서 본 모습</text>
+<rect x="796.9" y="119.6" width="13.0" height="130.0" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="738.4" y="178.1" width="130.0" height="13.0" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<circle cx="777.4" cy="158.6" r="6.5" stroke="#888" fill="none" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<circle cx="772.9" cy="158.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<circle cx="782.0" cy="158.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="777.4" y="146.9" font-size="9" fill="#d62828" text-anchor="middle" font-weight="bold">UL</text>
+<circle cx="829.4" cy="158.6" r="6.5" stroke="#888" fill="none" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<circle cx="824.9" cy="158.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<circle cx="834.0" cy="158.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="829.4" y="146.9" font-size="9" fill="#d62828" text-anchor="middle" font-weight="bold">UR</text>
+<circle cx="777.4" cy="210.6" r="6.5" stroke="#888" fill="none" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<circle cx="772.9" cy="210.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<circle cx="782.0" cy="210.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="777.4" y="230.1" font-size="9" fill="#d62828" text-anchor="middle" font-weight="bold">LL</text>
+<circle cx="829.4" cy="210.6" r="6.5" stroke="#888" fill="none" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<circle cx="824.9" cy="210.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<circle cx="834.0" cy="210.6" r="1.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="829.4" y="230.1" font-size="9" fill="#d62828" text-anchor="middle" font-weight="bold">LR</text>
+<text x="803.4" y="267.8" font-size="9.5" fill="#333" text-anchor="middle">LDR 중심 ±10 (상세는 ③)</text>
+<rect x="920.4" y="184.6" width="91.0" height="41.6" rx="0.0" stroke="#111" fill="#aee6d6" stroke-width="1.6"/>
+<line x1="920.4" y1="179.9" x2="1011.4" y2="179.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="965.9" y="176.8" font-size="10" fill="#c0392b" text-anchor="middle">35</text>
+<line x1="915.7" y1="184.6" x2="915.7" y2="226.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="912.6" y="205.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 912.6 205.4)">16</text>
+<text x="1016.6" y="202.8" font-size="9" fill="#333" text-anchor="start">팔 오른쪽</text>
+<text x="1016.6" y="215.8" font-size="9" fill="#333" text-anchor="start">(혼 쪽)</text>
+<circle cx="946.4" cy="205.4" r="6.5" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<rect x="920.4" y="249.6" width="91.0" height="41.6" rx="0.0" stroke="#111" fill="#aee6d6" stroke-width="1.6"/>
+<line x1="920.4" y1="244.9" x2="1011.4" y2="244.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="965.9" y="241.8" font-size="10" fill="#c0392b" text-anchor="middle">35</text>
+<line x1="915.7" y1="249.6" x2="915.7" y2="291.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="912.6" y="270.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 912.6 270.4)">16</text>
+<text x="1016.6" y="267.8" font-size="9" fill="#333" text-anchor="start">팔 왼쪽</text>
+<text x="1016.6" y="280.8" font-size="9" fill="#333" text-anchor="start">(축 쪽)</text>
+<circle cx="946.4" cy="270.4" r="3.9" stroke="#d62828" fill="#ffe3e3" stroke-width="1.2"/>
+<text x="946.4" y="260.0" font-size="7.5" fill="#d62828" text-anchor="middle">Ø3</text>
+<circle cx="1050.4" cy="330.2" r="18.2" stroke="#111" fill="#aee6d6" stroke-width="1.6"/>
+<circle cx="1050.4" cy="330.2" r="3.9" stroke="#d62828" fill="#ffe3e3" stroke-width="1.2"/>
+<text x="1050.4" y="358.8" font-size="9.5" fill="#333" text-anchor="middle">와셔 Ø14</text>
+<rect x="57.2" y="353.6" width="208.0" height="119.6" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="161.2" y="426.4" font-size="10.5" fill="#333" text-anchor="middle">앞벽(front)</text>
+<line x1="57.2" y1="348.9" x2="265.2" y2="348.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="161.2" y="345.8" font-size="10" fill="#c0392b" text-anchor="middle">80</text>
+<line x1="52.5" y1="353.6" x2="52.5" y2="473.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="49.4" y="413.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 49.4 413.4)">46</text>
+<rect x="291.2" y="353.6" width="208.0" height="119.6" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="395.2" y="426.4" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="291.2" y1="348.9" x2="499.2" y2="348.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="395.2" y="345.8" font-size="10" fill="#c0392b" text-anchor="middle">80</text>
+<line x1="286.5" y1="353.6" x2="286.5" y2="473.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="283.4" y="413.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 283.4 413.4)">46</text>
+<text x="395.2" y="384.8" font-size="10.5" fill="#333" text-anchor="middle">뒷벽(back)</text>
+<rect x="374.4" y="447.2" width="41.6" height="26.0" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="395.2" y="439.4" font-size="9.5" fill="#d62828" text-anchor="middle">선 구멍(notch) 16×10</text>
+<rect x="525.2" y="353.6" width="182.0" height="119.6" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="616.2" y="426.4" font-size="10.5" fill="#333" text-anchor="middle">옆벽(side) ×1</text>
+<line x1="525.2" y1="348.9" x2="707.2" y2="348.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="616.2" y="345.8" font-size="10" fill="#c0392b" text-anchor="middle">70</text>
+<line x1="520.5" y1="353.6" x2="520.5" y2="473.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="517.4" y="413.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 517.4 413.4)">46</text>
+<rect x="733.2" y="353.6" width="182.0" height="119.6" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="824.2" y="426.4" font-size="10.5" fill="#333" text-anchor="middle">옆벽(side) ×1</text>
+<line x1="733.2" y1="348.9" x2="915.2" y2="348.9" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="824.2" y="345.8" font-size="10" fill="#c0392b" text-anchor="middle">70</text>
+<line x1="728.5" y1="353.6" x2="728.5" y2="473.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="725.4" y="413.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 725.4 413.4)">46</text>
+<text x="941.2" y="369.2" font-size="10" fill="#333" text-anchor="start">베이스 박스:</text>
+<text x="941.2" y="384.8" font-size="10" fill="#333" text-anchor="start">B1 위에 B3·B4를</text>
+<text x="941.2" y="400.4" font-size="10" fill="#333" text-anchor="start">앞뒤로, B5·B6을</text>
+<text x="941.2" y="416.0" font-size="10" fill="#333" text-anchor="start">그 사이에(butt joint)</text>
+<text x="941.2" y="431.6" font-size="10" fill="#333" text-anchor="start" font-weight="bold">→ 바깥 80×80×56</text>
+<rect x="57.2" y="525.2" width="78.0" height="195.0" rx="0.0" stroke="#111" fill="#cde1bd" stroke-width="1.6"/>
+<text x="96.2" y="635.7" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="57.2" y1="520.5" x2="135.2" y2="520.5" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="96.2" y="517.4" font-size="10" fill="#c0392b" text-anchor="middle">30</text>
+<line x1="52.5" y1="525.2" x2="52.5" y2="720.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="49.4" y="622.7" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 49.4 622.7)">75</text>
+<text x="96.2" y="657.8" font-size="9" fill="#333" text-anchor="middle">타워 왼쪽</text>
+<circle cx="96.2" cy="559.0" r="3.9" stroke="#d62828" fill="#ffe3e3" stroke-width="1.2"/>
+<text x="96.2" y="546.0" font-size="8.5" fill="#d62828" text-anchor="middle">Ø3 축구멍</text>
+<line x1="127.4" y1="559.0" x2="127.4" y2="720.2" stroke="#d62828" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="124.3" y="639.6" font-size="9" fill="#d62828" text-anchor="middle" transform="rotate(-90 124.3 639.6)">62</text>
+<rect x="161.2" y="525.2" width="78.0" height="195.0" rx="0.0" stroke="#111" fill="#cde1bd" stroke-width="1.6"/>
+<text x="200.2" y="635.7" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<rect x="184.0" y="543.4" width="32.5" height="59.8" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<rect x="163.8" y="531.4" width="72.8" height="83.7" rx="0.0" stroke="#1d6fd1" fill="none" stroke-width="1" stroke-dasharray="3,2"/>
+<circle cx="200.2" cy="559.0" r="2.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="200.2" y="657.8" font-size="9" fill="#333" text-anchor="middle">타워 오른쪽</text>
+<text x="200.2" y="676.0" font-size="8.5" fill="#d62828" text-anchor="middle">tilt 서보 창</text>
+<text x="200.2" y="689.0" font-size="8.5" fill="#d62828" text-anchor="middle">12.5×23</text>
+<line x1="161.2" y1="520.5" x2="239.2" y2="520.5" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="200.2" y="517.4" font-size="10" fill="#c0392b" text-anchor="middle">30</text>
+<rect x="265.2" y="525.2" width="78.0" height="195.0" rx="0.0" stroke="#111" fill="#cde1bd" stroke-width="1.6"/>
+<text x="304.2" y="635.7" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<text x="304.2" y="644.8" font-size="9" fill="#333" text-anchor="middle">타워 앞판</text>
+<line x1="265.2" y1="520.5" x2="343.2" y2="520.5" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="304.2" y="517.4" font-size="10" fill="#c0392b" text-anchor="middle">30</text>
+<rect x="374.4" y="525.2" width="130.0" height="52.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.6"/>
+<line x1="374.4" y1="520.5" x2="504.4" y2="520.5" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="439.4" y="517.4" font-size="10" fill="#c0392b" text-anchor="middle">50</text>
+<line x1="369.7" y1="525.2" x2="369.7" y2="577.2" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="366.6" y="551.2" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 366.6 551.2)">20</text>
+<rect x="432.9" y="525.2" width="13.0" height="26.0" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="473.2" y="566.8" font-size="9" fill="#333" text-anchor="middle">칸막이</text>
+<rect x="374.4" y="598.0" width="130.0" height="52.0" rx="0.0" stroke="#111" fill="#e4d6f1" stroke-width="1.6"/>
+<rect x="432.9" y="624.0" width="13.0" height="26.0" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="473.2" y="616.2" font-size="9" fill="#333" text-anchor="middle">칸막이</text>
+<text x="439.4" y="663.0" font-size="9" fill="#d62828" text-anchor="middle">홈(slot) 5×10, 반턱 맞춤(half-lap)</text>
+<polygon points="374.4,681.2 374.4,733.2 426.4,733.2" stroke="#111" fill="#cde1bd" stroke-width="1.6"/>
+<polygon points="436.8,681.2 436.8,733.2 488.8,733.2" stroke="#111" fill="#cde1bd" stroke-width="1.6"/>
+<rect x="384.7" y="708.1" width="15.8" height="19.0" rx="9.5" fill="#3d6b1f" stroke="white" stroke-width="2"/><text x="392.6" y="721.6" font-size="11" font-weight="bold" fill="white" text-anchor="middle">G</text>
+<text x="431.6" y="748.8" font-size="9" fill="#333" text-anchor="middle">G ×2 보강(gusset) 20×20</text>
+<rect x="946.4" y="447.2" width="20.8" height="20.8" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<rect x="975.0" y="447.2" width="20.8" height="20.8" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<rect x="1003.6" y="447.2" width="20.8" height="20.8" rx="0.0" stroke="#111" fill="#fad5b7" stroke-width="1.6"/>
+<text x="988.0" y="483.6" font-size="9" fill="#333" text-anchor="middle">K ×3 받침 8×8</text>
+<rect x="530.4" y="530.4" width="286.0" height="78.0" rx="0.0" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<text x="673.4" y="582.4" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="525.7" y1="530.4" x2="525.7" y2="608.4" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="522.6" y="569.4" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 522.6 569.4)">30</text>
+<text x="686.4" y="578.5" font-size="9.5" fill="#333" text-anchor="middle"></text>
+<line x1="530.4" y1="525.7" x2="816.4" y2="525.7" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="673.4" y="522.6" font-size="10" fill="#c0392b" text-anchor="middle">110  (← 왼쪽 끝 = 아래, S0에 닿는 쪽)</text>
+<rect x="731.9" y="553.1" width="59.8" height="32.5" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<circle cx="774.8" cy="569.4" r="2.6" stroke="#d62828" fill="#d62828" stroke-width="1.2"/>
+<text x="647.4" y="564.2" font-size="9.5" fill="#333" text-anchor="middle">스탠드 앞판</text>
+<text x="647.4" y="582.4" font-size="9" fill="#d62828" text-anchor="middle">서보 창 23×12.5</text>
+<text x="647.4" y="598.0" font-size="9" fill="#d62828" text-anchor="middle">축 = 아래끝에서 94</text>
+<rect x="530.4" y="624.0" width="286.0" height="78.0" rx="0.0" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<text x="673.4" y="676.0" font-size="10.5" fill="#333" text-anchor="middle"></text>
+<line x1="525.7" y1="624.0" x2="525.7" y2="702.0" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="522.6" y="663.0" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 522.6 663.0)">30</text>
+<text x="686.4" y="672.1" font-size="9.5" fill="#333" text-anchor="middle">스탠드 뒷판</text>
+<rect x="530.4" y="650.0" width="20.8" height="26.0" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="556.4" y="694.2" font-size="8.5" fill="#d62828" text-anchor="start">선 구멍 8×10</text>
+<rect x="530.4" y="717.6" width="286.0" height="52.0" rx="0.0" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<line x1="525.7" y1="717.6" x2="525.7" y2="769.6" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="522.6" y="743.6" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 522.6 743.6)">20</text>
+<text x="686.4" y="752.7" font-size="9.5" fill="#333" text-anchor="middle">스탠드 옆판 (왼)</text>
+<rect x="530.4" y="774.8" width="286.0" height="52.0" rx="0.0" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<line x1="525.7" y1="774.8" x2="525.7" y2="826.8" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="522.6" y="800.8" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 522.6 800.8)">20</text>
+<text x="686.4" y="809.9" font-size="9.5" fill="#333" text-anchor="middle">스탠드 옆판 (오른)</text>
+<rect x="842.4" y="530.4" width="234.0" height="221.0" rx="0.0" stroke="#111" fill="#ffdbe8" stroke-width="1.6"/>
+<text x="959.4" y="653.9" font-size="10.5" fill="#333" text-anchor="middle">가림막 앞판 90×85</text>
+<line x1="842.4" y1="525.7" x2="1076.4" y2="525.7" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="959.4" y="522.6" font-size="10" fill="#c0392b" text-anchor="middle">90</text>
+<line x1="837.7" y1="530.4" x2="837.7" y2="751.4" stroke="#c0392b" stroke-width="0.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="834.6" y="640.9" font-size="10" fill="#c0392b" text-anchor="middle" transform="rotate(-90 834.6 640.9)">85</text>
+<text x="959.4" y="663.0" font-size="9.5" fill="#b23a68" text-anchor="middle">폼보드(같은 판)</text>
+<text x="959.4" y="678.6" font-size="9" fill="#b23a68" text-anchor="middle">철사 = 아래 가장자리 (10단계)</text>
+<text x="959.4" y="694.2" font-size="9" fill="#b23a68" text-anchor="middle">위 가장자리에 V3를 ㄱ자로</text>
+<polygon points="847.6,759.2 847.6,798.2 886.6,798.2" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<polygon points="904.8,759.2 904.8,798.2 943.8,798.2" stroke="#111" fill="#e6e8ea" stroke-width="1.6"/>
+<polygon points="962.0,759.2 962.0,798.2 1001.0,798.2" stroke="#111" fill="#ffdbe8" stroke-width="1.6"/>
+<polygon points="1019.2,759.2 1019.2,798.2 1058.2,798.2" stroke="#111" fill="#ffdbe8" stroke-width="1.6"/>
+<text x="842.4" y="813.8" font-size="8.5" fill="#333" text-anchor="start">S5 ×2 스탠드 보강 · V4 ×2 가림막 모서리 보강 (15×15)</text>
+<text x="842.4" y="829.4" font-size="8.5" fill="#495057" text-anchor="start">S0 170×130 · V3 90×45 → A3 밖, 다른 조각</text>
+<line x1="31.2" y1="871.0" x2="57.2" y2="871.0" stroke="#111" stroke-width="2"/>
+<text x="62.4" y="874.9" font-size="11" fill="#111" text-anchor="start">검정 실선: 끝까지 자르기(through cut)</text>
+<rect x="278.2" y="863.2" width="26.0" height="15.6" rx="0.0" stroke="#d62828" fill="#ffe3e3" stroke-width="1.4"/>
+<text x="309.4" y="874.9" font-size="11" fill="#d62828" text-anchor="start">빨강: 구멍·창·홈(cutout)</text>
+<line x1="486.2" y1="871.0" x2="512.2" y2="871.0" stroke="#1d6fd1" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="517.4" y="874.9" font-size="11" fill="#1d6fd1" text-anchor="start">파랑 점선: 연필로만 표시(접착 위치)</text>
+<text x="31.2" y="897.0" font-size="11" fill="#444" text-anchor="start">팁: 칼날은 새것으로, 자를 대고 2~3번에 나눠 자르기(한 번에 누르면 폼이 뭉개짐). 서보 창은 실제 서보를 대보고 0.3~0.5 mm 여유를 주세요.</text>
+<text x="31.2" y="915.2" font-size="11" fill="#444" text-anchor="start">가정: 폼보드 두께 5 mm, 서보 = SG90 (몸체 22.5×12.2, 날개 포함 32). 축 위치(몸체 끝에서 약 6 mm)는 반드시 실물로 확인.</text>
+<rect x="147.4" y="178.3" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="161.2" y="195.2" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B1</text>
+<rect x="313.8" y="105.5" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="327.6" y="122.4" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B2</text>
+<rect x="542.6" y="108.1" width="27.6" height="23.0" rx="11.5" fill="#9a7400" stroke="white" stroke-width="2"/><text x="556.4" y="125.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">T1</text>
+<rect x="719.4" y="248.5" width="27.6" height="23.0" rx="11.5" fill="#1f6a8c" stroke="white" stroke-width="2"/><text x="733.2" y="265.4" font-size="15" font-weight="bold" fill="white" text-anchor="middle">H1</text>
+<rect x="969.0" y="193.9" width="27.6" height="23.0" rx="11.5" fill="#16705a" stroke="white" stroke-width="2"/><text x="982.8" y="210.8" font-size="15" font-weight="bold" fill="white" text-anchor="middle">A1</text>
+<rect x="969.0" y="258.9" width="27.6" height="23.0" rx="11.5" fill="#16705a" stroke="white" stroke-width="2"/><text x="982.8" y="275.8" font-size="15" font-weight="bold" fill="white" text-anchor="middle">A2</text>
+<rect x="999.5" y="320.2" width="23.9" height="20.0" rx="10.0" fill="#16705a" stroke="white" stroke-width="2"/><text x="1011.4" y="334.5" font-size="12" font-weight="bold" fill="white" text-anchor="middle">W1</text>
+<rect x="147.4" y="394.1" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="161.2" y="411.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B3</text>
+<rect x="381.4" y="394.1" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="395.2" y="411.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B4</text>
+<rect x="602.4" y="394.1" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="616.2" y="411.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B5</text>
+<rect x="810.4" y="394.1" width="27.6" height="23.0" rx="11.5" fill="#9c4a1a" stroke="white" stroke-width="2"/><text x="824.2" y="411.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">B6</text>
+<rect x="82.4" y="603.4" width="27.6" height="23.0" rx="11.5" fill="#3d6b1f" stroke="white" stroke-width="2"/><text x="96.2" y="620.3" font-size="15" font-weight="bold" fill="white" text-anchor="middle">P1</text>
+<rect x="186.4" y="603.4" width="27.6" height="23.0" rx="11.5" fill="#3d6b1f" stroke="white" stroke-width="2"/><text x="200.2" y="620.3" font-size="15" font-weight="bold" fill="white" text-anchor="middle">P2</text>
+<rect x="290.4" y="603.4" width="27.6" height="23.0" rx="11.5" fill="#3d6b1f" stroke="white" stroke-width="2"/><text x="304.2" y="620.3" font-size="15" font-weight="bold" fill="white" text-anchor="middle">P3</text>
+<rect x="384.0" y="539.7" width="27.6" height="23.0" rx="11.5" fill="#5e3c8a" stroke="white" stroke-width="2"/><text x="397.8" y="556.6" font-size="15" font-weight="bold" fill="white" text-anchor="middle">D1</text>
+<rect x="384.0" y="612.5" width="27.6" height="23.0" rx="11.5" fill="#5e3c8a" stroke="white" stroke-width="2"/><text x="397.8" y="629.4" font-size="15" font-weight="bold" fill="white" text-anchor="middle">D2</text>
+<rect x="542.6" y="557.9" width="27.6" height="23.0" rx="11.5" fill="#495057" stroke="white" stroke-width="2"/><text x="556.4" y="574.8" font-size="15" font-weight="bold" fill="white" text-anchor="middle">S1</text>
+<rect x="542.6" y="651.5" width="27.6" height="23.0" rx="11.5" fill="#495057" stroke="white" stroke-width="2"/><text x="556.4" y="668.4" font-size="15" font-weight="bold" fill="white" text-anchor="middle">S2</text>
+<rect x="542.6" y="732.1" width="27.6" height="23.0" rx="11.5" fill="#495057" stroke="white" stroke-width="2"/><text x="556.4" y="749.0" font-size="15" font-weight="bold" fill="white" text-anchor="middle">S3</text>
+<rect x="542.6" y="789.3" width="27.6" height="23.0" rx="11.5" fill="#495057" stroke="white" stroke-width="2"/><text x="556.4" y="806.2" font-size="15" font-weight="bold" fill="white" text-anchor="middle">S4</text>
+<rect x="945.6" y="621.6" width="27.6" height="23.0" rx="11.5" fill="#b23a68" stroke="white" stroke-width="2"/><text x="959.4" y="638.5" font-size="15" font-weight="bold" fill="white" text-anchor="middle">V2</text>
+<rect x="877.9" y="762.7" width="22.6" height="19.0" rx="9.5" fill="#495057" stroke="white" stroke-width="2"/><text x="889.2" y="776.2" font-size="11" font-weight="bold" fill="white" text-anchor="middle">S5</text>
+<rect x="992.3" y="762.7" width="22.6" height="19.0" rx="9.5" fill="#b23a68" stroke="white" stroke-width="2"/><text x="1003.6" y="776.2" font-size="11" font-weight="bold" fill="white" text-anchor="middle">V4</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MjIzZGViZi1lMmFjLTRlYTItYmRjOS01NWFlMGZmYjU0ZTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaE1TkmYcX7zAi3uRj35+gpQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3OTRjYThmZS01MDFkLTQyNDQtODUzMy1hMGJlZmNmMGNhOGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNob7UntMJ78Jm41eEi+m0ihQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg3LSwBs6zU1dG99PjpCV3auIXAdDOrIZ+PGHAzsYZXbCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaESzU/xvLprl1l/acWUf9wEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINsk+VjdbNC3ahPKHo9VNzHLmYCZ5wOfRKAyy+Bx9QaGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXEnZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcyMjNkZWJmLWUyYWMtNGVhMi1iZGM5LTU1YWUwZmZiNTRlNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjAwOTFkYmVhLWJiMTUtNDY0Ni1hNjAyLTUyZGNmNmE1OTI3N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDctLAGzrNTV0b30+OkJXdq4hcB0M6shn48YcDOxhldsKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg1XdYH+tCdzzMpCtrJz98SmtKEiLuoaj13HDaVyznoqKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2QDP2h1czguFRQKODQkw5zK0TBkuqVVZVydIymPT5dZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMPGxBIahMK1KmRlDzI0cJfU5kF1fWhqu8sYXcXGX/9v6WLxf9EMwYF/04Wv9VaivCtswvk0iHH/p26Bw904DuA=</c2pa:manifest></metadata></svg>

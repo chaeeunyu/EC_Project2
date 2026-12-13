@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 950" width="1500" height="950" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d2430"/></marker><marker id="arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="36" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="20" fill="#1d2430" text-anchor="start" font-weight="700">MCU2 · Ground Station 배선도 (NUCLEO-F411RE) — 12/12 기준</text>
+<text x="24" y="58" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="400">설계 문서 6-2 핀 표 기준. 전원은 넷 라벨(net label)로 표시: 같은 이름끼리 연결. 모든 GND 공통(common ground).</text>
+<rect x="600" y="110" width="260" height="710" rx="8" fill="#f5e6d8" stroke="#8a4b14" stroke-width="2.2"/>
+<text x="730" y="138" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="17" fill="#8a4b14" text-anchor="middle" font-weight="700">MCU2 · Ground Station</text>
+<text x="730" y="156" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#5b6472" text-anchor="middle" font-weight="400">NUCLEO-F411RE (판단, supervisor)</text>
+<text x="250" y="168" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">빗물 센서 SZH-SSBH-022</text>
+<text x="415" y="168" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">LM393 모듈</text>
+<rect x="250" y="180" width="190" height="90" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<circle cx="250" cy="200" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="258" y="204" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">VCC</text>
+<polyline points="250,200 200,200" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="200,200 200,190" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="192,190 208,190" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="200" y="185" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#d97706" text-anchor="middle" font-weight="700">3V3</text>
+<circle cx="250" cy="250" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="258" y="254" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">GND</text>
+<polyline points="250,250 200,250" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="200,250 200,258" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="189,258 211,258" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="193,262 207,262" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="197,266 203,266" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="440" cy="205" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="432" y="209" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">AO</text>
+<circle cx="440" cy="245" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="432" y="249" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">DO</text>
+<polyline points="440,205 600,205" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="440,245 600,245" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="600" cy="205" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="607" y="209" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">PA4</text>
+<text x="644" y="209" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">ADC1_IN4 · JDR1</text>
+<circle cx="600" cy="245" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="607" y="249" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">PB0</text>
+<text x="644" y="249" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">EXTI0 (falling, 젖으면 LOW)</text>
+<rect x="60" y="300" width="150" height="40" rx="4" fill="#f6f7f9" stroke="#475569" stroke-width="1.6"/>
+<text x="135" y="325" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#1d2430" text-anchor="middle" font-weight="400">감지판 (2선)</text>
+<polyline points="210,320 270,320 270,270" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="280" y="292" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">VCC 3.3 V → AO 0~3.3 V (ADC 범위 안)</text>
+<text x="330" y="318" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">DO 감도 = 모듈 가변저항</text>
+<text x="250" y="398" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">DHT11</text>
+<text x="300" y="398" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">온습도 모듈, 1-wire (ecDHT11)</text>
+<rect x="250" y="410" width="190" height="80" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<circle cx="250" cy="430" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="258" y="434" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">VCC</text>
+<polyline points="250,430 200,430" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="200,430 200,420" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="192,420 208,420" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="200" y="415" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#d97706" text-anchor="middle" font-weight="700">3V3</text>
+<circle cx="250" cy="470" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="258" y="474" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">GND</text>
+<polyline points="250,470 200,470" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="200,470 200,478" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="189,478 211,478" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="193,482 207,482" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="197,486 203,486" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="440" cy="450" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="432" y="454" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">DATA</text>
+<polyline points="440,450 600,450" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="600" cy="450" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="607" y="454" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">PA1</text>
+<text x="644" y="454" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">GPIO (1-wire)</text>
+<text x="250" y="508" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">모듈 pull-up 내장 확인 (없으면 4.7~10 kΩ → 3V3). 타이머 안 씀: SysTick µs</text>
+<text x="250" y="524" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">read ≥ 2 s 간격, main에서만. 데이터 구간 약 5 ms 인터럽트 off</text>
+<text x="60" y="572" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">PC 키보드 + 시리얼 터미널</text>
+<rect x="60" y="585" width="170" height="70" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="145" y="612" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="middle" font-weight="400">9600 bps 8N1</text>
+<text x="145" y="636" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="middle" font-weight="400">w/a/s/d · m · space · r</text>
+<text x="330" y="572" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">ST-LINK V2-1 (보드 내장)</text>
+<rect x="330" y="585" width="150" height="70" rx="4" fill="#f6f7f9" stroke="#475569" stroke-width="1.6"/>
+<text x="405" y="612" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#1d2430" text-anchor="middle" font-weight="400">USB 가상 COM</text>
+<text x="405" y="636" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="middle" font-weight="400">(VCP)</text>
+<polyline points="230,620 330,620" fill="none" stroke="#1d2430" stroke-width="3" stroke-linejoin="round"/>
+<text x="280" y="612" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">USB</text>
+<polyline points="480,600 600,600" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="480,640 600,640" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="540" y="593" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">TX → RX</text>
+<text x="540" y="633" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">RX ← TX</text>
+<circle cx="600" cy="600" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="607" y="604" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">PA2</text>
+<text x="644" y="604" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">USART2_TX</text>
+<circle cx="600" cy="640" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="607" y="644" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">PA3</text>
+<text x="644" y="644" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">USART2_RX (RX 인터럽트)</text>
+<text x="60" y="680" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">PA2/PA3 ↔ ST-LINK은 보드 안에서 이미 연결됨 (선 추가 없음). 키: w/a/s/d jog, m 모드, space E_STOP, r 해제</text>
+<text x="1160" y="168" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">HC-SR04</text>
+<text x="1225" y="168" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">초음파, 5 V</text>
+<rect x="1160" y="180" width="220" height="110" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<circle cx="860" cy="205" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="209" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PB6</text>
+<text x="814" y="209" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">TIM4_CH1</text>
+<polyline points="860,205 1160,205" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1010" y="198" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">PWM: 10 µs pulse / 50 ms</text>
+<circle cx="1160" cy="205" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="209" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">Trig</text>
+<circle cx="860" cy="265" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="269" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PA8</text>
+<text x="814" y="269" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">TIM1_CH1 (ICAP)</text>
+<circle cx="1160" cy="265" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="269" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">Echo</text>
+<polyline points="860,265 1010,265" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1010" cy="265" r="3.6" fill="#2457c5"/>
+<polyline points="1010,265 1067.0,265 1070.0,259 1076.0,271 1082.0,259 1088.0,271 1094.0,259 1100.0,271 1103.0,265 1160,265" fill="none" stroke="#2457c5" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1085.0" y="256" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#5b6472" text-anchor="middle" font-weight="400">1 kΩ</text>
+<polyline points="1010,265 1010,274.5 1004,277.5 1016,283.5 1004,289.5 1016,295.5 1004,301.5 1016,307.5 1010,310.5 1010,320" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1020" y="296.5" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="400">2 kΩ</text>
+<polyline points="1010,320 1010,328" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="999,328 1021,328" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1003,332 1017,332" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1007,336 1013,336" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="1380" cy="205" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="209" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">VCC</text>
+<polyline points="1380,205 1420,205" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,205 1420,195" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1412,195 1428,195" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1420" y="190" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#c62828" text-anchor="middle" font-weight="700">5V</text>
+<circle cx="1380" cy="265" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="269" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">GND</text>
+<polyline points="1380,265 1420,265" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,265 1420,273" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1409,273 1431,273" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1413,277 1427,277" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1417,281 1423,281" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="1060" y="300" width="330" height="44" rx="6" fill="#f6f7f9" stroke="#d5d9e0" stroke-width="1"/>
+<text x="1072" y="318" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">V_PA8 = 5 V × 2k / (1k + 2k) ≈ 3.3 V</text>
+<text x="1072" y="336" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">Echo 5 V를 1 kΩ / 2 kΩ 분압 (voltage divider)</text>
+<text x="1160" y="398" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">I2C LCD 1602</text>
+<text x="1255" y="398" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">백팩 주소 0x27</text>
+<rect x="1160" y="410" width="220" height="90" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<circle cx="860" cy="435" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="439" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PB8</text>
+<text x="814" y="439" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">I2C1_SCL</text>
+<circle cx="860" cy="475" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="479" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PB9</text>
+<text x="814" y="479" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">I2C1_SDA</text>
+<polyline points="860,435 1160,435" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="860,475 1160,475" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1160" cy="435" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="439" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">SCL</text>
+<circle cx="1160" cy="475" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="479" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">SDA</text>
+<circle cx="1380" cy="435" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="439" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">VCC</text>
+<polyline points="1380,435 1420,435" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,435 1420,425" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1412,425 1428,425" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1420" y="420" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#c62828" text-anchor="middle" font-weight="700">5V</text>
+<circle cx="1380" cy="475" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="479" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">GND</text>
+<polyline points="1380,475 1420,475" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,475 1420,483" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1409,483 1431,483" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1413,487 1427,487" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1417,491 1423,491" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1160" y="518" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">백팩 pull-up이 5 V여도 PB8/PB9는 5 V tolerant(FT)</text>
+<text x="1160" y="578" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" fill="#1d2430" text-anchor="start" font-weight="700">HC-06 (master)</text>
+<text x="1265" y="578" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">AT+ROLE=M (linvorV1.8)</text>
+<rect x="1160" y="590" width="220" height="90" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<circle cx="860" cy="615" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="619" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PA9</text>
+<text x="814" y="619" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">USART1_TX</text>
+<circle cx="860" cy="655" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="853" y="659" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">PA10</text>
+<text x="814" y="659" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="end" font-weight="400">USART1_RX</text>
+<polyline points="860,615 1160,615" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="860,655 1160,655" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1010" y="608" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">TX → RXD</text>
+<text x="1010" y="648" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="middle" font-weight="400">RX ← TXD</text>
+<circle cx="1160" cy="615" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="619" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">RXD</text>
+<circle cx="1160" cy="655" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1168" y="659" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="start" font-weight="400">TXD</text>
+<circle cx="1380" cy="615" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="619" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">VCC</text>
+<polyline points="1380,615 1420,615" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,615 1420,605" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1412,605 1428,605" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1420" y="600" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#c62828" text-anchor="middle" font-weight="700">5V</text>
+<circle cx="1380" cy="655" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="1372" y="659" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="11" fill="#1d2430" text-anchor="end" font-weight="400">GND</text>
+<polyline points="1380,655 1420,655" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1420,655 1420,663" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1409,663 1431,663" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1413,667 1427,667" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1417,671 1423,671" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1160" y="698" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#5b6472" text-anchor="start" font-weight="400">9600 bps 8N1, MCU1 HC-06(slave)와 같은 PIN → 자동 연결</text>
+<text x="730" y="712" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#8a4b14" text-anchor="middle" font-weight="400">B1 = PC13 (보드 내장 버튼, EXTI13 → 물리 E_STOP)</text>
+<text x="730" y="734" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#8a4b14" text-anchor="middle" font-weight="400">LD2 = PA5 (보드 내장 LED, 링크 표시)</text>
+<text x="730" y="756" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#8a4b14" text-anchor="middle" font-weight="400">TIM3 UI 50 ms (FSM 250 ms) · SysTick 1 ms</text>
+<text x="730" y="778" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" fill="#5b6472" text-anchor="middle" font-weight="400">전원: PC USB (키보드 터미널 겸용)</text>
+<circle cx="680" cy="820" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="680" y="812" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="10" fill="#1d2430" text-anchor="middle" font-weight="400">5V</text>
+<polyline points="680,820 680,834" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="672,834 688,834" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="680" y="850" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#c62828" text-anchor="middle" font-weight="700">5V</text>
+<circle cx="730" cy="820" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="730" y="812" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="10" fill="#1d2430" text-anchor="middle" font-weight="400">3V3</text>
+<polyline points="730,820 730,834" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="722,834 738,834" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="730" y="850" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#d97706" text-anchor="middle" font-weight="700">3V3</text>
+<circle cx="780" cy="820" r="2.8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="780" y="812" font-family="'IBM Plex Mono',Consolas,ui-monospace,monospace" font-size="10" fill="#1d2430" text-anchor="middle" font-weight="400">GND</text>
+<polyline points="780,820 780,828" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="769,828 791,828" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="773,832 787,832" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="777,836 783,836" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40,910 90,910" fill="none" stroke="#2457c5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="100" y="914" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#1d2430" text-anchor="start" font-weight="400">신호선</text>
+<polyline points="170,910 220,910" fill="none" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="230" y="914" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#1d2430" text-anchor="start" font-weight="400">전원/수동소자</text>
+<polyline points="340,918 340,908" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="332,908 348,908" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="340" y="903" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#c62828" text-anchor="middle" font-weight="700">5V</text>
+<text x="356" y="914" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#1d2430" text-anchor="start" font-weight="400">Nucleo 5V 핀</text>
+<polyline points="480,918 480,908" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="472,908 488,908" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="480" y="903" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10" fill="#d97706" text-anchor="middle" font-weight="700">3V3</text>
+<text x="496" y="914" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#1d2430" text-anchor="start" font-weight="400">Nucleo 3.3V 핀</text>
+<polyline points="640,902 640,910" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="629,910 651,910" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="633,914 647,914" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="637,918 643,918" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="658" y="914" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" fill="#1d2430" text-anchor="start" font-weight="400">GND (모두 공통)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiOGM3OWRkZS1iNmIwLTQwMTctYjg1My0yNWFjNjk2MzFkZjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMylD8QaG83fYi/FPlxSEicAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MzlkMDU3My05ZmIyLTRlZDEtODU5NS0xNTRjN2M4NmU5NmRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNocRNxgsEu5HQr5XJdsfiEiAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKywXuE91zO9C7VRUJfw5HC+vDzeXUYfX/7rkBG7elMakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDfpylo6+/pAU2QbPN8fi80AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIO6u20BMBJBEjb2Z77j3jGfrWyeH4edwQphXdfOwT+CJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXzuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI4Yzc5ZGRlLWI2YjAtNDAxNy1iODUzLTI1YWM2OTYzMWRmOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMyNDA5ZGY4LTFmNDctNGQzZS1hMDFlLTFiYzIyMDc2MGYxNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCArLBe4T3XM70LtVFQl/DkcL68PN5dRh9f/uuQEbt6UxqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfyFQl5J4ZzboRPJm9MZKEmfSn+sJmnBbmYEXaz2ANKuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggzQHTbMQRIXTcYyW3+yB9Vrf58r0BPMa8Atw/aqDoD3V0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC/fJYW3aWO4Sr/NrbZgwIheXCln4tKk334oRPeLBTz+pjrFmkziCbwgXGPM24Sd+hczKVJNJY/fp4Sj3/FMXn8=</c2pa:manifest></metadata></svg>

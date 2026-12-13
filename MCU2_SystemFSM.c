@@ -57,6 +57,7 @@ typedef enum {
 
 State_t state = AUTO ;          // current state
 State_t prev_state = AUTO ;     // state of the previous tick -> used to detect entry
+State_t run_mode = AUTO ;       // (auto <-> manual) swith 용
 
 static const char* STATE_STR[] = { "<AUTO>", "<MANUAL>", "<RAIN_STOW>", "<E_STOP>", "<LINK_LOST>" };
 
@@ -74,6 +75,7 @@ uint8_t jog_y = 0;
 volatile uint8_t flag_mode = 0;
 volatile uint8_t flag_stop = 0;
 volatile uint8_t flag_release = 0;
+volatile uint8_t flag_rain = 0;
 
 static char lcd_prev[2][17];        // last string written to each LCD row (16 chars + '\0')
 
@@ -170,8 +172,8 @@ int main(void){
             // ------------ 1) event flag snapshot & clear ---------------
                 // atomic copy-and-clear so no event set by an ISR is lost in between
                 __disable_irq();
-                local_mode = flag_mode;         local_stop = flag_stop ;        local_release = flag_release;       local_rain = flag_rain;
-                flag_mode = 0;                  flag_stop = 0;                  flag_release = 0;
+                local_mode = flag_mode;     local_stop = flag_stop ;     local_release = flag_release;      local_rain = flag_rain;
+                flag_mode = 0;              flag_stop = 0;               flag_release = 0;                  flag_rain = 0;
                 __enable_irq();
 
             // ------ 2) input -----------
@@ -292,7 +294,7 @@ void handle_key(void){
     jog_x = 0; jog_y = 0;       // default: stop;
     if(key_input >= 'A' && key_input <= 'Z') key_input += 'a' - 'A';
 
-    switch(key_input)
+    switch(key_input)           // 방향 정함. 이동량은 mcu1에서 정함
     {
         case KEY_UP     :   jog_y = 1;  break;
         case KEY_DOWN   :   jog_y = -1; break;
@@ -316,7 +318,7 @@ void TIM3_IRQHandler(void){     // rain check -> every 50ms
     static uint8_t howMany50m = 0;
 
     if(is_UIF(TIM3)){       // Check UIF(update interrupt flag)
-        _50m_flag = 1;      // ----- 50ms has passed -----
+        _50ms_flag = 1;      // ----- 50ms has passed -----
         howMany50m++;
 
         if(howMany50m >= 5){  // 50ms*5 = 250ms

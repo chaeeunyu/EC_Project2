@@ -40,7 +40,7 @@ MCU 하나가 조원 한 명의 몫으로 평가되므로, MCU1은 "실행(execu
 | 타이머 인터럽트 | TIM5 UI 100 ms (+ ADC JEOC) | TIM3 UI 50 ms (+ TIM1 capture, SysTick) |
 | FSM | Tracker FSM: INIT/CALIB, SCAN, TRACK, JOG, HOLD, STOW_POS, SHADE | System FSM: AUTO, MANUAL, RAIN_STOW, E_STOP, LINK_LOST |
 | 통신 | HC-06 slave. 명령 실행, 상태 보고 | HC-06 master (AT+ROLE=M). 모드 결정, 명령 송신, 링크 감시 |
-| 온습도 | - | DHT11 (PA1, GPIO 1-wire, ecDHT11). FSM 역할은 결정 중 |
+| 온습도 | - | DHT11 (PA1, GPIO 1-wire, ecDHT11). 고습 경고 HUMID_HIGH (+ 빗물 AO와 함께 예비 RAIN_STOW) |
 
 ![MCU1과 MCU2 블록도](https://raw.githubusercontent.com/chaeeunyu/EC-STM32F4-22200476/main/ProjectDesign/Layout/img/mcu_block.svg)
 
@@ -88,8 +88,8 @@ flowchart LR
 | I2C LCD 1602 | MCU2 | 스테이션 박스 윗면 | 시스템 모드, 각도, 온도, 링크 상태 |
 | HC-06 (master) | MCU2 | MCU2 브레드보드 | AT+ROLE=M, 같은 PIN의 slave에 자동 연결 |
 | PC 키보드 | MCU2 | ST-LINK USB (USART2) | 수동 조작, 모드, E_STOP, 해제 |
-| DHT11 (PA1) | MCU2 | 스테이션 박스 옆면 (빗물 센서 근처, 그늘) | 주변 온습도, FSM 역할은 결정 중 |
+| DHT11 (PA1) | MCU2 | 스테이션 박스 옆면 (빗물 센서 근처, 그늘) | 주변 온습도. 습도 > H_HIGH면 LCD 경고(HUMID_HIGH) |
 
 ## 5. 확인이 필요한 것
 
-- DHT11: 어떤 FSM 전이에 쓸지 정하면 설계 문서에 반영. 모듈에 DATA pull-up이 있는지 확인(없으면 4.7~10 kΩ → 3V3).
+- DHT11: FSM 역할은 고습 경고(HUMID_HIGH, 12/12 확정, 설계 문서 4-1 반영). 모듈에 DATA pull-up이 있는지 확인(없으면 4.7~10 kΩ → 3V3).

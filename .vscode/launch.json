@@ -12,35 +12,35 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug",
-            "executable": "C:/Users/chaeeun/source/repos/EC_Project2/.pio/build/MCU1_LDR_Servo_Test/firmware.elf",
-            "projectEnvName": "MCU1_LDR_Servo_Test",
-            "toolchainBinDir": "C:/Users/chaeeun/.platformio/packages/toolchain-gccarmnoneeabi/bin",
+            "executable": "C:/Users/sseoy/source/repos/EC_Project2/.pio/build/project_MCU1_main_TrackerFSM/firmware.elf",
+            "projectEnvName": "project_MCU1_main_TrackerFSM",
+            "toolchainBinDir": "C:/Users/sseoy/.platformio/packages/toolchain-gccarmnoneeabi/bin",
             "internalConsoleOptions": "openOnSessionStart",
-            "svdPath": "C:/Users/chaeeun/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd",
+            "svdPath": "C:/Users/sseoy/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd",
             "preLaunchTask": {
                 "type": "PlatformIO",
-                "task": "Pre-Debug (MCU1_LDR_Servo_Test)"
+                "task": "Pre-Debug (project_MCU1_main_TrackerFSM)"
             }
         },
         {
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (skip Pre-Debug)",
-            "executable": "C:/Users/chaeeun/source/repos/EC_Project2/.pio/build/MCU1_LDR_Servo_Test/firmware.elf",
-            "projectEnvName": "MCU1_LDR_Servo_Test",
-            "toolchainBinDir": "C:/Users/chaeeun/.platformio/packages/toolchain-gccarmnoneeabi/bin",
+            "executable": "C:/Users/sseoy/source/repos/EC_Project2/.pio/build/project_MCU1_main_TrackerFSM/firmware.elf",
+            "projectEnvName": "project_MCU1_main_TrackerFSM",
+            "toolchainBinDir": "C:/Users/sseoy/.platformio/packages/toolchain-gccarmnoneeabi/bin",
             "internalConsoleOptions": "openOnSessionStart",
-            "svdPath": "C:/Users/chaeeun/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd"
+            "svdPath": "C:/Users/sseoy/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd"
         },
         {
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (without uploading)",
-            "executable": "C:/Users/chaeeun/source/repos/EC_Project2/.pio/build/MCU1_LDR_Servo_Test/firmware.elf",
-            "projectEnvName": "MCU1_LDR_Servo_Test",
-            "toolchainBinDir": "C:/Users/chaeeun/.platformio/packages/toolchain-gccarmnoneeabi/bin",
+            "executable": "C:/Users/sseoy/source/repos/EC_Project2/.pio/build/project_MCU1_main_TrackerFSM/firmware.elf",
+            "projectEnvName": "project_MCU1_main_TrackerFSM",
+            "toolchainBinDir": "C:/Users/sseoy/.platformio/packages/toolchain-gccarmnoneeabi/bin",
             "internalConsoleOptions": "openOnSessionStart",
-            "svdPath": "C:/Users/chaeeun/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd",
+            "svdPath": "C:/Users/sseoy/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd",
             "loadMode": "manual"
         }
     ]

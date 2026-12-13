@@ -105,8 +105,9 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 #define STATUS_PERIOD_MS    100     // STAT 송신 주기 (MCU2 link timeout 500 ms보다 충분히 짧게)
 
 
-// FND
-PinName_t pinFND[8] = {PB_12, PB_13, PB_14, PB_15, PC_6, PC_9, PC_10, PC_11};
+// FND (1-digit, common anode -> active-low: 세그먼트를 켜려면 LOW)
+PinName_t pinFND[8] = {PB_12, PB_13, PB_14, PB_15, PC_6, PC_9, PC_10, PC_11};  // a, b, c, d, e, f, g, dp
+const int dashFND[8] = {0,0,0,0,0,0,1,0};   // '-' : segment g only
 
 
 //==================================================================
@@ -242,7 +243,8 @@ void stowPosition(void);  // 빗물 세척 자세 또는 야간 복귀 자세로
 void shadeControl(void);  // 가림막을 펼치거나 접음 
 
 // Status display function 
-void displayState(void);  // 현재 상태에 따라 FND 및 RGB LED 제어
+void displayState(void);  // FND(sunrise countdown) 및 RGB LED(상태) 제어
+void FND_write_CA(const int *seg);  // common anode FND 출력 (ecGPIO2 세그먼트 표를 반전해서 씀)
 
 // Bluetooth communication functions 
 void receiveCommand(void); // MCU 2에서 받은 UART 패킷 해석
@@ -845,8 +847,22 @@ void shadeControl(void){
 // displayState(): Display the current FSM state using FND and RGB LED
 void displayState(void){
 
-    // FND display
-    FND_display(state);  // 현재 상태에 해당하는 숫자(0~6) 표시
+    // FND display: sunrise countdown only
+    // 일출 판정 중(sunrise_timing == 1)이면 남은 초를 표시 (5 -> 4 -> 3 -> 2 -> 1), 그 외에는 '-'
+    if(sunrise_timing){
+
+        uint32_t elapsed = msTicks - sunrise_start_time;
+        uint32_t remain_ms = (elapsed < SUNRISE_TIME) ? (SUNRISE_TIME - elapsed) : 0;
+        uint32_t remain_s  = (remain_ms + 999) / 1000;   // 올림(ceil): 5000 ms -> 5, 1 ms -> 1 (0은 안 보임)
+
+        if(remain_s > 9) remain_s = 9;     // 1자리 FND
+        if(remain_s < 1) remain_s = 1;
+
+        FND_write_CA(numberFND[remain_s]);
+    }
+    else{
+        FND_write_CA(dashFND);
+    }
 
     // RGB LED control
     switch(state){
@@ -899,6 +915,14 @@ void displayState(void){
             GPIO_write(LED_GREEN, LOW);
             GPIO_write(LED_BLUE, HIGH);
         break;
+    }
+}
+
+// FND_write_CA(): Common anode FND output
+// ecGPIO2의 numberFND 표는 active-high(common cathode) 기준 -> 값을 반전해서 출력
+void FND_write_CA(const int *seg){
+    for(int i = 0; i < 8; i++){
+        GPIO_write(pinFND[i], seg[i] ? LOW : HIGH);   // 1(켜기) -> LOW
     }
 }
 

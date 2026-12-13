@@ -314,9 +314,7 @@ int main(void){
         // ------ 2) Input -----------
 
             // Bluetooth command
-            // receiveCommand();     // MCU 2 명령 수신 및 Flag 설정
-
-            flagLink = 1; 
+            receiveCommand();     // MCU 2 명령 수신 및 Flag 설정 
 
             // CdS recalibration
             if(ev_calib && state == INIT &&
@@ -340,22 +338,6 @@ int main(void){
 
             // CdS sensor update
             updateCds();
-
-            // CdS monitoring (1 sec)
-            static uint32_t last_print_time = 0;
-
-            if(msTicks - last_print_time >= 500){
-            
-                printf("UL:%lu UR:%lu LL:%lu LR:%lu X:%ld Y:%ld\r\n",
-                       (unsigned long)cds_cal[0],
-                       (unsigned long)cds_cal[1],
-                       (unsigned long)cds_cal[2],
-                       (unsigned long)cds_cal[3],
-                       (long)error_x,
-                       (long)error_y);
-                
-                last_print_time = msTicks;
-            }
 
             // Light detection
             flagLight = !cds_dark;

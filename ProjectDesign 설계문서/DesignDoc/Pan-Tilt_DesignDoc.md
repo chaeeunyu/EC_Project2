@@ -1,8 +1,8 @@
 # Pan-Tilt 추적 시스템 설계 문서
 
-2026-12-10 · Chaeeun Yu
+2026-12-13 · Chaeeun Yu
 
-> 원본: Claude Docs "Pan-Tilt 추적 시스템 설계 문서" (2026-12-10 기준). 이 파일은 팀원이 직접 또는 AI로 수정할 수 있도록 내보낸 Markdown 사본입니다. 회로도는 [`circuit/`](https://github.com/chaeeunyu/EC-STM32F4-22200476/tree/main/ProjectDesign/circuit), 배치 그림은 [배치안](https://github.com/chaeeunyu/EC-STM32F4-22200476/blob/main/ProjectDesign/Layout/Solar_Tracker_Layout.md)에 있습니다.
+> 원본: Claude Docs "Pan-Tilt 추적 시스템 설계 문서" (2026-12-13 기준). 이 파일은 팀원이 직접 또는 AI로 수정할 수 있도록 내보낸 Markdown 사본입니다. 회로도는 [`circuit/`](https://github.com/chaeeunyu/EC-STM32F4-22200476/tree/main/ProjectDesign/circuit), 배치 그림은 [배치안](https://github.com/chaeeunyu/EC-STM32F4-22200476/blob/main/ProjectDesign/Layout/Solar_Tracker_Layout.md)에 있습니다.
 
 ## 0. 개요
 
@@ -19,7 +19,7 @@
 
 | 요건 (템플릿) | 기준 | 이 프로젝트 |
 | --- | --- | --- |
-| 센서 | 3개 이상, analog + digital 포함 | analog 6입력: LDR ×4, LM35DT, 빗물 AO. digital 4입력: 빗물 DO, HC-SR04, B1 ×2 (MCU1 재보정, MCU2 물리 E_STOP) |
+| 센서 | 3개 이상, analog + digital 포함 | analog 6입력: LDR ×4, LM35DT, 빗물 AO. digital 5입력: 빗물 DO, DHT11 (온습도, 1-wire), HC-SR04, B1 ×2 (MCU1 재보정, MCU2 물리 E_STOP) |
 | 액추에이터 | 2개 이상 | SG90 서보 ×3 (pan, tilt, 가림막), RGB LED |
 | 표시 · HMI | - | FND (MCU1), I2C LCD 1602 (MCU2), PC 키보드 터미널 (MCU2 USART2: 모드, jog, E_STOP) |
 | 무선 통신 | 1개 이상 | Bluetooth HC-06 ×2: MCU2 master (AT+ROLE=M) ↔ MCU1 slave |
@@ -39,18 +39,19 @@
 | Analog sensor | LM35DT 온도 센서 (TO-220, 헤드 뒷면) | 1 | 1 | 7,780 |
 | Analog + digital sensor | 빗물 감지 SZH-SSBH-022 (LM393, AO/DO) | 1 | 2 | 1,500 |
 | Digital sensor | 초음파 HC-SR04 | 1 | 2 | 보유 |
+| Digital sensor | DHT11 온습도 모듈 (1-wire, ecDHT11) | 1 | 2 | 보유 |
 | Digital input | NUCLEO B1 버튼 (MCU1 재보정, MCU2 물리 E_STOP) | 2 | 1, 2 | 보드 내장 |
 | HMI | PC 키보드 + 시리얼 터미널 (USART2, 9600 bps) | 1 | 2 | 보유 |
 | Actuator | RGB LED (또는 LED 3개 + 저항) | 1 | 1 | 보유 |
-| Display | FND 1자리 | 1 | 1 | 보유 |
+| Display | FND 1자리 7-segment, 공통 양극 (common anode) | 1 | 1 | 보유 |
 | Display | I2C LCD 1602 | 1 | 2 | 보유 |
 | Communication | HC-06 ×2 (MCU2 master / MCU1 slave) | 2 | 1, 2 | 보유 |
 | 기구 | 폼보드 5 mm + 글루건 (몸체, 센서 헤드, ㄱ자 가림막 판·가림막 스탠드·공통 바닥판 S0), 철사 약 150 mm (가림막 팔) | 1 | 1 | 12/11 구매 |
 | Power | 서보용 5 V 2~3 A (12 V 어댑터면 buck 컨버터), MCU2용 USB 보조배터리 | 1 | 1, 2 | 보유 확인 |
 
-빠진 항목: WEKIT 키트(배송 지연), 조이스틱 모듈 ELB070682(버튼 포함), 태양광 패널과 패널 전압 측정, 28BYJ-48 스텝모터, ULN2003, 원점 스위치, 턴테이블, 부저, PT0100, DHT11.
+빠진 항목: WEKIT 키트(배송 지연), 조이스틱 모듈 ELB070682(버튼 포함), 태양광 패널과 패널 전압 측정, 28BYJ-48 스텝모터, ULN2003, 원점 스위치, 턴테이블, 부저, PT0100. (DHT11은 12/12에 다시 넣음)
 
-**Software:** VS Code + PlatformIO, CMSIS, EC 드라이버(ecGPIO2, ecTIM2, ecPWM2, ecADC2, ecCAP2, ecEXTI2, ecUART2, ecI2C2, ecSysTick2).
+**Software:** VS Code + PlatformIO, CMSIS, EC 드라이버(ecGPIO2, ecTIM2, ecPWM2, ecADC2, ecCAP2, ecEXTI2, ecUART2, ecI2C2, ecSysTick2, ecDHT11).
 
 ## 3. MCU 역할 분배
 
@@ -62,18 +63,19 @@ MCU 1개가 조원 1명의 몫으로 평가되므로, MCU1은 **실행(executor)
 | --- | --- | --- |
 | 위치 | 폼보드 베이스 위 pan-tilt 헤드 옆 | 1~3 m 떨어진 별도 박스 |
 | analog 센서 | LDR ×4, LM35DT | 빗물 AO |
-| digital 센서 | B1 버튼 (현장 재보정) | 빗물 DO, HC-SR04, B1 버튼 (물리 E_STOP) |
+| digital 센서 | B1 버튼 (현장 재보정) | 빗물 DO, DHT11 (온습도), HC-SR04, B1 버튼 (물리 E_STOP) |
 | 사람 입력 (HMI) | - | PC 키보드 (USART2): w/a/s/d jog, m 모드, space E_STOP, r 해제 |
 | 액추에이터 · 표시 | SG90 서보 ×3, RGB LED, FND | I2C LCD, LD2 (링크 표시) |
-| 주요 주변장치 | ADC injected, TIM2 trigger, TIM3 PWM | ADC injected (SW start), EXTI, I2C1, TIM1 ICAP, TIM4 PWM, USART1 + USART2 |
+| 주요 주변장치 | ADC injected, TIM2 trigger, TIM3 PWM | ADC injected (SW start), EXTI, I2C1, TIM1 ICAP, TIM4 PWM, USART1 + USART2, GPIO 1-wire (DHT11) |
 | FSM | Tracker FSM (7상태) | System FSM (5상태) |
 | 통신 | HC-06 slave. 명령 실행, 상태 보고 | HC-06 master (AT+ROLE=M). 모드 결정, 명령 송신, 링크 감시 |
-| 발표에서 설명할 핵심 | 추적 규칙, LDR 보정, 가림막 hysteresis, 명령별 안전 동작 | 모드 우선순위, 빗물·접근 판단, 패킷과 link timeout, 입력 추상화 (키보드·버튼 → 같은 event) |
+| 발표에서 설명할 핵심 | 추적 규칙, LDR 보정, 가림막 hysteresis, 명령별 안전 동작 | 모드 우선순위, 빗물·습도·접근 판단, 패킷과 link timeout, 입력 추상화 (키보드·버튼 → 같은 event) |
 
 ```mermaid
 flowchart LR
   subgraph MCU2["MCU2 · Ground Station (판단)"]
     R[빗물 AO/DO] --> SF[System FSM]
+    H[DHT11 온습도] --> SF
     J[PC 키보드 · B1] --> SF
     U[HC-SR04] --> SF
     SF --> L[I2C LCD]
@@ -98,11 +100,13 @@ MCU2의 System FSM이 시스템 모드를 정해 명령을 보내고, MCU1의 Tr
 | --- | --- | --- | --- |
 | AUTO | MCU1에 자동 추적 명령, LCD에 각도·온도 표시 | 전원 후 기본, 다른 모드 해제 | 아래 조건 |
 | MANUAL | 키보드 w/a/s/d를 JOG 명령(-1/0/+1)으로 송신 | m 키 | m 키 다시 → AUTO |
-| RAIN_STOW | STOW 명령 송신, LCD 경고 | 빗물 DO falling(EXTI0), DO LOW, 또는 AO < 2000 | AO > 3000이고 DO HIGH인 상태가 5 s 유지 → 이전 모드 |
+| RAIN_STOW | STOW 명령 송신, LCD 경고 | 빗물 DO falling(EXTI0), DO LOW, AO < 2000, 또는 예비 STOW (HUMID_HIGH이고 AO < ?: 젖기 시작) | AO > 3000이고 DO HIGH인 상태가 5 s 유지 → 이전 모드 |
 | E_STOP | HOLD 명령 송신, LCD 경고 | HC-SR04 거리 < 15 cm 연속 2회, space 키, 또는 B1 | r 키 + 거리 > 25 cm + E_STOP에 1 s 이상 → AUTO |
 | LINK_LOST | LCD에 링크 끊김 표시, HOLD 명령 계속 송신 | 상태 패킷 500 ms(5개 연속) 미수신 | 상태 패킷 연속 3개 수신 → 이전 모드 |
 
 우선순위(확정): E_STOP > RAIN_STOW > LINK_LOST > MANUAL / AUTO. MCU2 임계값은 코드의 예시값이고, 실측 후 이 표를 고칩니다.
+
+**고습 경고 (HUMID_HIGH, 12/12 추가):** DHT11 습도가 H_HIGH(? %)를 넘으면 모드는 그대로 두고 LCD에 HUMID_HIGH 경고만 띄웁니다. 이때 빗물 AO도 젖는 쪽(AO < ?, 2000~3000 사이)이면 비가 오기 전이라도 RAIN_STOW로 먼저 들어갑니다(예비 STOW). 해제는 습도 < H_LOW(? %)로 hysteresis를 둡니다.
 
 ### 4-2. Tracker FSM (MCU1)
 
@@ -141,8 +145,8 @@ ec*2 드라이버의 핀맵(ADC_pinmap, PWM_pinmap, ICAP_pinmap, I2C1_init)으�
 | LDR ×4 | ADC1 injected (JDR1~4) | PA0, PA1, PA4, PB0 | TIM2 TRGO trigger, JEOC 인터럽트. 채널마다 3.3 V – LDR – 노드 – 10 kΩ – GND 분압, 노드를 ADC로. CALIB에서 채널별 보정 |
 | LM35DT | ADC1 regular | PC4 | 10 mV/°C, 5 V 전원, 출력은 3.3 V 이하 |
 | pan / tilt / 가림막 서보 | TIM3 CH2 / CH1 / CH3 | PB5 / PB4 / PC8 | SG90, PWM 20 ms, 펄스폭 0.5~2.5 ms, 외부 5 V |
-| RGB LED | GPIO output | PA6, PA7, PB10 | push-pull, 공통 양극/음극 확인 |
-| FND (1자리) | GPIO output | PB12~PB15, PC6, PC9, PC10, PC11 | 세그먼트 a~dp, 저항 8개 |
+| RGB LED | GPIO output | PA6, PA7, PB10 | push-pull, 공통 양극 (COM → 3V3, 핀 LOW = 켜짐) |
+| FND (1자리) | GPIO output | PB12~PB15, PC6, PC9, PC10, PC11 | 세그먼트 a~dp, 저항 8개. 공통 양극(common anode): COM → 3V3, 세그먼트 핀 LOW = 켜짐 (active-low) |
 | B1 버튼 | EXTI13 | PC13 | falling edge, CALIB 재진입 |
 | Bluetooth HC-06 | USART1 | TX PA9, RX PA10 | 9600 bps, 8N1, RX 인터럽트 |
 | PC 로그 | USART2 | PA2, PA3 | 115200 bps (디버그용) |
@@ -158,6 +162,7 @@ ec*2 드라이버의 핀맵(ADC_pinmap, PWM_pinmap, ICAP_pinmap, I2C1_init)으�
 | 빗물 DO | EXTI0 | PB0 | pull-up, falling edge (젖으면 LOW) |
 | 물리 E_STOP (B1) | EXTI13 (EXTI15_10) | PC13 | 보드의 외부 pull-up, falling edge, 200 ms debounce |
 | 키보드 입력 + PC 로그 | USART2 | TX PA2, RX PA3 | 9600 bps, RX 인터럽트. w/a/s/d jog, m 모드, space E_STOP, r 해제 |
+| DHT11 | GPIO (1-wire, ecDHT11) | PA1 | main loop에서 2.5 s(slow tick 10번)마다 읽기. 타이머 대신 SysTick VAL로 µs 측정. DATA pull-up 4.7~10 kΩ → 3V3 (모듈에 없으면) |
 | HC-SR04 trig | TIM4 CH1 PWM | PB6 | 10 µs pulse / 50 ms (1 µs tick) |
 | HC-SR04 echo | TIM1 CH1 ICAP | PA8 | rise → IC1, fall → IC2, 10 µs tick. TIM1_CC_IRQn은 직접 enable. echo 5 V → 분압 권장 |
 | I2C LCD 1602 | I2C1 | SCL PB8, SDA PB9 | 주소 0x27, LCD_init / LCD_print |
@@ -165,7 +170,7 @@ ec*2 드라이버의 핀맵(ADC_pinmap, PWM_pinmap, ICAP_pinmap, I2C1_init)으�
 | 링크 LED | GPIO output | PA5 (LD2) | 연결 중 켜짐 |
 | Timer interrupt | TIM3 | - | UI 50 ms, 5 tick마다 250 ms (FSM·LCD) |
 
-조이스틱(PA0, PA1)과 버튼(PB4, PB5)은 부품이 없어 뺍니다.
+조이스틱(PA0, PA1)과 버튼(PB4, PB5)은 부품이 없어 뺍니다. 비게 된 PA1은 DHT11이 씁니다.
 
 ## 7. 인터럽트, Flags, 통신 패킷
 
@@ -186,6 +191,8 @@ ISR은 flag만 세우고, FSM 전이는 main loop에서 flag를 보고 하는 �
 | MCU2 | USART2 RX | 키 입력 | key_rx 저장, key_flag 세트 |
 | MCU2 | SysTick | 1 ms | debounce, link timeout, 빗물 마름 타이머 |
 
+DHT11은 인터럽트를 쓰지 않고 main loop에서 읽습니다. 읽는 동안 40 bit 구간(약 4~5 ms)은 ecDHT11이 `__disable_irq()`로 막기 때문에 USART1 수신 바이트가 밀려 overrun(ORE)이 날 수 있습니다. USART1 RX ISR에서 ORE를 처리(SR → DR 읽기)하고, 상태 패킷 1개 정도의 checksum 실패는 link timeout(5개 연속)에 걸리지 않습니다.
+
 ### 7-2. Flags
 
 | MCU | Flag | 의미 |
@@ -196,6 +203,7 @@ ISR은 flag만 세우고, FSM 전이는 main loop에서 flag를 보고 하는 �
 | MCU1 | CMD_RX | MCU2 명령 패킷 수신 완료 |
 | MCU1, MCU2 | LINK_OK | 상대 패킷이 timeout 안에 도착 (MCU2: 500 ms, 복귀는 연속 3개) |
 | MCU2 | flag_rain → rain_wet | 비 감지 event → 빗물 판정 (진입 빠르게, 해제는 5 s 마름) |
+| MCU2 | HUMID_HIGH | DHT11 습도 > H_HIGH(? %), 해제는 < H_LOW(? %). LCD 경고, AO와 함께 예비 RAIN_STOW 조건 |
 | MCU2 | OBST_FLAG | HC-SR04 거리 < 15 cm 연속 2회 (해제는 > 25 cm) |
 | MCU2 | flag_mode, flag_stop, flag_release | m 키 / space 키·B1 / r 키 event |
 | MCU2 | STAT_RX | MCU1 상태 패킷 수신 완료 (checksum OK) |
@@ -231,10 +239,10 @@ SVG 원본: [MCU1](https://raw.githubusercontent.com/chaeeunyu/EC-STM32F4-222004
 - 헤드(같이 움직임): 폼보드 판, LDR 4개(십자 칸막이), tilt 서보, LM35DT(판 뒷면). 가림막은 헤드에 달지 않습니다(헤드를 가볍게).
 - 가림막 스탠드(본체 옆, 고정): 폼보드 30×30×110 사각 기둥에 가림막 SG90(축 높이 94, 축은 광원 쪽), 철사 팔(약 150 mm), ㄱ자 폼보드 가림막(앞판 V2 90×85 + 윗판 V3 90×45). 열림 = 서보 90°(팔 위, 판은 스탠드 바깥), 닫힘 = 헤드 쪽으로 90° 내려와 V2가 헤드 앞, V3가 헤드 위(8 mm 틈)를 덮음. 본체와 함께 공통 바닥판 S0(170×130)에 고정하고, SHADE 위치(pan 90°, tilt 90°)에서만 닫습니다. 배치·치수: hardware/foam_build/04_stand_layout.png.
 - 베이스(고정): 폼보드 상자 + 무게추, pan 서보(혼이 위로), RGB LED, FND, MCU1 + 브레드보드 + HC-06.
-- Ground Station(1~3 m 떨어진 별도 박스): 빗물 센서(윗면 25° 경사), HC-SR04(추적기로 가는 길목을 향함), LCD, MCU2 + HC-06(master). MCU2는 USB로 PC에 연결해 키보드 터미널로 조작합니다.
+- Ground Station(1~3 m 떨어진 별도 박스): 빗물 센서(윗면 25° 경사), DHT11(박스 옆면, 빗물 센서 근처 그늘), HC-SR04(추적기로 가는 길목을 향함), LCD, MCU2 + HC-06(master). MCU2는 USB로 PC에 연결해 키보드 터미널로 조작합니다.
 - 케이블은 헤드 뒤로 묶어 내리고, pan은 0~180°로 제한해 꼬임을 막습니다.
 - 전원: SG90 3개는 외부 5 V 2~3 A, MCU는 USB. GND는 MCU1과 서보 전원을 공통으로 묶습니다. 가림막 판(폼보드 ㄱ자)과 철사는 합쳐 약 6~7 g, 가림막 서보 토크는 약 0.05 kg·cm로 SG90 정격(약 1.8 kg·cm)의 3% 정도입니다.
-- 회로도와 배치안 그림은 12/12에 6장 핀 표 기준으로 다시 그렸습니다(GL5537 ×4 + 10 kΩ 분압, RGB 공통 양극, B1·키보드 입력, 가림막 별도 스탠드). 12/03 그림은 프로젝트 파일 backup/circuit_layout_backup_20261212/에 있습니다.
+- 회로도와 배치안 그림은 12/12에 6장 핀 표 기준으로 다시 그렸습니다(GL5537 ×4 + 10 kΩ 분압, RGB·FND 공통 양극, DHT11 PA1, B1·키보드 입력, 가림막 별도 스탠드). 12/03 그림은 프로젝트 파일 backup/circuit_layout_backup_20261212/에 있습니다.
 
 ## 9. 역할 분담과 일정
 
@@ -260,7 +268,8 @@ MCU 하나씩 맡아 병렬로 만들고, 패킷 형식(7-3)만 먼저 함께 �
 - [ ] LM35를 손으로 데우면 가림막이 닫힘 (SHADE)
 - [ ] 스테이션에 손을 가까이 하거나 space·B1을 누르면 정지, r로 해제 (E_STOP / HOLD)
 - [ ] MCU2 전원을 끄면 추적기가 HOLD (LINK_LOST)
-- [ ] LCD에 모드, 각도, 온도, 링크 상태 표시
+- [ ] DHT11에 입김을 불면 LCD에 HUMID_HIGH 경고, 그 상태에서 빗물 센서를 살짝 적시면 RAIN_STOW (예비 STOW)
+- [ ] LCD에 모드, 각도, 온도, 습도, 링크 상태 표시
 
 ## 10. 생각해볼 질문
 

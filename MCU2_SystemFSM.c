@@ -56,7 +56,7 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 #define     OBST_TICK_US        10      // ICAP tick [us]
 #define     OBST_ON_CM          15      // 15 [cm] 보다 가까우면 ON
 #define     OBST_OFF_CM         25      // 25 [cm] 보다 멀면 OFF
-#define     OBST_N              2       // 연속 2번(100 ms) 가까워야 obstacle (노이즈 1번은 무시)
+#define     OBST_N              50       // 연속 2번(100 ms) 가까워야 obstacle (노이즈 1번은 무시)
 #define     OBST_TRIG           PB_6    // TIM4_CH1 PWM : 10 us pulse every 50 ms
 #define     OBST_ECHO           PA_8    // TIM1_CH1 ICAP: rise -> IC1, fall -> IC2
 
@@ -82,6 +82,10 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 #define     ID_STAT             'S'     // MCU1 -> MCU2 : state, pan, tilt, temp, V (8 bytes)
 #define     CMD_LEN             3
 #define     STAT_LEN            5
+
+// STAT info byte (예전 V칸) : MCU1과 같은 의미로 맞출 것
+#define     INFO_NIGHT          0x80    // bit 7 : MCU1 night mode
+#define     INFO_SEC            0x7F    // bit 0~6 : sunrise countdown [s], 0 = 카운트다운 안 함
 
 
 // =============================== FSM state ===============================
@@ -153,7 +157,8 @@ volatile uint8_t rx_head = 0;
 volatile uint8_t rx_tail = 0;
 
 //latest MCU1 status
-static uint8_t  m1_state = 0, m1_pan = 0, m1_tilt = 0, m1_temp = 0, m1_volt10 = 0;  // volt10 = V*10
+static uint8_t  m1_state = 0, m1_pan = 0, m1_tilt = 0, m1_temp = 0;
+static uint8_t  m1_info = 0;          // STAT V칸 재활용: [7] night, [6:0] sunrise까지 남은 초
 // MCU1은 V 칸에 0을 보냄. 패킷 길이는 그대로 두고(MCU1 영향 최소) 표시만 안 함
 static uint32_t last_rx_ms = 0;         // msTicks when the last valid STAT arrived
 static uint32_t stat_cnt = 0;           // number of valid STAT packets (0 = MCU1 never seen)
@@ -164,6 +169,7 @@ static uint32_t chk_err = 0;            // checksum errors (debug)
 void nextState(uint8_t flag_mode, uint8_t flag_stop, uint8_t flag_release);
 void output(void);
 void state_print_lcd(void);
+void print_m1_info(void);
 void lcd_line(uint8_t row, const char *str);
 
 void handle_key(void);
@@ -273,6 +279,7 @@ int main(void){
 
             // ---------- 5) output --------------------
                 output();
+                print_m1_info();      // night / sunrise 바뀔 때만 Tera Term 출력
             }
 
             send_cmd();
@@ -349,8 +356,15 @@ void output(void){      // --> lcd
         case AUTO:
             cmd_mode = CMD_AUTO;
 
+            // MCU1 night / sunrise 카운트다운이 있으면 우선 표시
+            if(m1_info & INFO_SEC){
+                snprintf(row1, sizeof(row1), "SUNRISE in %us", (unsigned)(m1_info & INFO_SEC));
+            }
+            else if(m1_info & INFO_NIGHT){
+                snprintf(row1, sizeof(row1), "NIGHT  (stow)");
+            }
             // 1s 마다 페이지 전환 - 각도<=>온도/전압(mcu1 state 번호)
-            if((tick_count / 4) % 2 == 0){   // tick_count -> 250ms 마다 ++1;
+            else if((tick_count / 4) % 2 == 0){   // tick_count -> 1s 마다 ++1;
                 snprintf(row1, sizeof(row1), "PAN%3u TILT%3u", m1_pan, m1_tilt);      // "%3u": unsigned int 3폭을 오른쪽 정렬
             }
             else{
@@ -374,8 +388,16 @@ void output(void){      // --> lcd
 
         case RAIN_STOW :    // 비오면 비 값(?) print
             cmd_mode = CMD_STOW;
-            if(tick_count % 2 == 0) snprintf(row1, sizeof(row1), " !! RAIN STOW !!");    // 250ms에 한번씩 blink print
-            else                    snprintf(row1, sizeof(row1), "rain AO %4lu", (unsigned long)rain_ao);
+            if(rain_ao > RAIN_DRY_TH){
+                uint32_t dry_ms    = msTicks - dry_start;
+                uint32_t remain_ms = (dry_ms < RAIN_DRY_MS) ? (RAIN_DRY_MS - dry_ms) : 0;
+                uint32_t remain_s  = (remain_ms + 999) / 1000;   // 올림(ceil)
+                snprintf(row1, sizeof(row1), "DRYING.. back %lus", (unsigned long)remain_s);
+            }
+            else if((tick_count / 2) % 2 == 0)
+                snprintf(row1, sizeof(row1), " !! RAIN STOW !!");
+            else
+                snprintf(row1, sizeof(row1), "rain AO %4lu", (unsigned long)rain_ao);
             break;
 
         case E_STOP :
@@ -403,6 +425,27 @@ void state_print_lcd(void){
     USART2_write((uint8_t*)"\r\n", 2);
     USART2_write((uint8_t*)msg, len);     // echoing
     lcd_line(0, STATE_STR[state]);
+}
+
+// Tera Term log: MCU1 night / sunrise 상태가 바뀔 때만 한 줄 출력
+//   (9600 bps에서 한 줄 약 20 ms blocking -> 매 tick 찍지 않음)
+void print_m1_info(void){
+    static uint8_t prev_night = 0, prev_sun = 0;
+    uint8_t night = (m1_info & INFO_NIGHT) != 0;
+    uint8_t sun_s =  m1_info & INFO_SEC;
+    char msg[32];
+    int  len;
+
+    if(night != prev_night){
+        len = sprintf(msg, night ? "MCU1: NIGHT\r\n" : "MCU1: DAY (sunrise)\r\n");
+        USART2_write((uint8_t*)msg, len);
+    }
+    if(sun_s && sun_s != prev_sun){
+        len = sprintf(msg, "sunrise in %u s\r\n", (unsigned)sun_s);
+        USART2_write((uint8_t*)msg, len);
+    }
+    prev_night = night;
+    prev_sun   = sun_s;
 }
 
 // write one LCD row, padded to 16 chars (clears leftovers)
@@ -510,7 +553,7 @@ void parse_rx(void){
             case P_CHK :
                 if(c == chk){                               // valid packet
                     m1_state = pbuf[0];   m1_pan  = pbuf[1];   m1_tilt = pbuf[2];
-                    m1_temp  = pbuf[3];   m1_volt10 = pbuf[4];
+                    m1_temp  = pbuf[3];   m1_info = pbuf[4];
                     last_rx_ms = msTicks;
                     stat_cnt++;
                     if(link_good_n < 255) link_good_n++;

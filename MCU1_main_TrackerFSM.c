@@ -7,10 +7,6 @@ Language/ver     : C in VS Code
 Description      : Project2 - Solar Tracker
 /----------------------------------------------------------------*/
 
-/*상대 MCU는 "입력 하나"로 보면 돼요. MCU2 입장에서 MCU1이 보낸 상태 패킷은 버튼이나 센서처럼 그냥 flag예요(LINK_OK, RX_STATUS). 
-MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX ISR은 바이트만 버퍼에 쌓고, 
-패킷 해석은 main의 "2) input" 단계에서 해요. ISR에서는 flag만 세운다는 지금 원칙과 같아요.
-*/
 
 
 //==================================================================
@@ -37,13 +33,13 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 
 // Temperature & Humidity Sensor (DHT11)
 #define DHT_PIN      PC_4
-#define TEMP_HIGH    30     // 차광막을 펼치는 온도
-#define TEMP_LOW     27     // 차광막을 접는 온도
+#define TEMP_HIGH    26    
+#define TEMP_LOW     25    
 
 // Servo Motors 
-#define     SERVO_PAN       PB_5     // 좌우 서보모터 
-#define     SERVO_TILT      PB_4     // 상하 서보모터 
-#define     SERVO_SHADE     PC_8     // 가림막 
+#define     SERVO_PAN       PB_5     
+#define     SERVO_TILT      PB_4      
+#define     SERVO_SHADE     PC_8      
 
 // RGB Light 
 #define     LED_RED         PA_6
@@ -61,16 +57,16 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 #define     GAIN_SCALE      1024
 #define     CDS_SAT         4050
 #define     CDS_DARK_SUM    2000
-#define     CDS_SUNRISE_SUM 8000
+#define     CDS_SUNRISE_SUM 7000
 
 #define     CDS_DB          30
 #define     TRACK_STEP      20 
 #define     PAN_LEFT_SIGN   -1
 #define     TILT_UP_SIGN    -1
 
-#define     CALIB_N         32  // 보정을 위한 측정 횟수
-#define     CALIB_DT        50  // 측정 간격(ms)
-#define     CALIB_MIN       200  // 보정 가능한 최소 평균 조도값
+#define     CALIB_N         32  
+#define     CALIB_DT        50   // ms
+#define     CALIB_MIN       200  
 
 // Nighttime position
 #define NIGHT_PAN       800
@@ -82,7 +78,8 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 // Stow movement speed
 #define STOW_STEP       20
 
-// Manual jog step (MCU2는 방향 -1/0/+1만 보내고, 이동량 Δ는 MCU1이 정함)
+
+// Manual jog step 
 #define JOG_STEP        40
 
 // Bluetooth packet protocol (DesignDoc 7-3, MCU2_SystemFSM.c와 반드시 같은 값)
@@ -105,24 +102,19 @@ MCU1 입장에서는 MCU2의 명령이 MODE_CMD라는 입력이에요. UART RX I
 #define STATUS_PERIOD_MS    100     // STAT 송신 주기 (MCU2 link timeout 500 ms보다 충분히 짧게)
 
 
-// FND (1-digit, common anode -> active-low: 세그먼트를 켜려면 LOW)
-PinName_t pinFND[8] = {PB_12, PB_13, PB_14, PB_15, PC_6, PC_9, PC_10, PC_11};  // a, b, c, d, e, f, g, dp
-const int dashFND[8] = {0,0,0,0,0,0,1,0};   // '-' : segment g only
-
-
 //==================================================================
 // Variables, functions
 //==================================================================
 
 // ======================= FSM =======================
 typedef enum {
-     INIT,         // 초기 위치 및 시스템 설정  
-     SCAN,         // 빛 방향 감지 
-     TRACK,        // 조도 센서를 이용한 자동 추적 
-     MANUAL,       // 키보드 이용한 수동 조종 (키보드 대체)
-     HOLD,         // 장애물, 비상 정지, 통신 끊김 대응 
-     STOW_POS,     // 빗물 세척 자세 및 야간 복귀 자세 
-     SHADE         // 고온 감지 및 가림막 제어  
+     INIT,  
+     SCAN,     
+     TRACK,     
+     MANUAL,      
+     HOLD,         
+     STOW_POS,      
+     SHADE        
 } State_t;
 
 State_t state = INIT;          // current state
@@ -244,7 +236,6 @@ void shadeControl(void);  // 가림막을 펼치거나 접음
 
 // Status display function 
 void displayState(void);  // FND(sunrise countdown) 및 RGB LED(상태) 제어
-void FND_write_CA(const int *seg);  // common anode FND 출력 (ecGPIO2 세그먼트 표를 반전해서 씀)
 
 // Bluetooth communication functions 
 void receiveCommand(void); // MCU 2에서 받은 UART 패킷 해석
@@ -297,9 +288,6 @@ void setup(void){
     GPIO_write(LED_RED, LOW);
     GPIO_write(LED_GREEN, LOW);
     GPIO_write(LED_BLUE, LOW);
-
-    // FND Initialization 
-    FND_init(pinFND);
 
     // Bluetooth (USART1) Initialization
     USART_init(USART1, BT_TX, BT_RX, BAUD_9600);
@@ -534,7 +522,7 @@ void nextState(uint8_t flagInit, uint8_t flagLight, uint8_t flagNight, uint8_t f
         break;
 
         case SHADE:
-            if(!flagTemp) state = SCAN;
+            if(!flagTemp && shade_pulse == 1500) state = SCAN;
         break;
     }
 }
@@ -813,8 +801,8 @@ void stowPosition(void){
     // Rain cleaning position
     if(flagRain == 1){
 
-        target_pan = 1500;
-        target_tilt = 2300;
+        target_pan  = 1500;
+        target_tilt = 1200;
     }
 
     // Nighttime position
@@ -836,93 +824,83 @@ void stowPosition(void){
 // shadeControl(): Shade control for overheat protection 
 void shadeControl(void){
 
-    if(flagTemp == 1) shade_pulse = 2500; 
-    else              shade_pulse = 1500;
+    if(flagTemp == 1){
 
-    // Update servo positon 
-    PWM_pulsewidth_us(SERVO_SHADE, shade_pulse); 
+        // Return to initial position
+        moveServoSmooth(&pan_pulse, 1500);
+        moveServoSmooth(&tilt_pulse, 1500);
 
+        PWM_pulsewidth_us(SERVO_PAN, pan_pulse);
+        PWM_pulsewidth_us(SERVO_TILT, tilt_pulse);
+
+        // Open shade after reaching initial position
+        if(pan_pulse == 1500 && tilt_pulse == 1500){
+
+            moveServoSmooth(&shade_pulse, 2500);
+        }
+    }
+
+    else{
+        moveServoSmooth(&shade_pulse, 1500);
+    }
+
+    PWM_pulsewidth_us(SERVO_SHADE, shade_pulse);
 }
 
-// displayState(): Display the current FSM state using FND and RGB LED
+// displayState(): Display current FSM state using RGB LED
 void displayState(void){
 
-    // FND display: sunrise countdown only
-    // 일출 판정 중(sunrise_timing == 1)이면 남은 초를 표시 (5 -> 4 -> 3 -> 2 -> 1), 그 외에는 '-'
-    if(sunrise_timing){
-
-        uint32_t elapsed = msTicks - sunrise_start_time;
-        uint32_t remain_ms = (elapsed < SUNRISE_TIME) ? (SUNRISE_TIME - elapsed) : 0;
-        uint32_t remain_s  = (remain_ms + 999) / 1000;   // 올림(ceil): 5000 ms -> 5, 1 ms -> 1 (0은 안 보임)
-
-        if(remain_s > 9) remain_s = 9;     // 1자리 FND
-        if(remain_s < 1) remain_s = 1;
-
-        FND_write_CA(numberFND[remain_s]);
-    }
-    else{
-        FND_write_CA(dashFND);
-    }
-
-    // RGB LED control
+    // RGB LED control (Common Anode)
     switch(state){
 
         // White LED
         case INIT:
-            GPIO_write(LED_RED, HIGH);
-            GPIO_write(LED_GREEN, HIGH);
-            GPIO_write(LED_BLUE, HIGH);
+            GPIO_write(LED_RED, LOW);
+            GPIO_write(LED_GREEN, LOW);
+            GPIO_write(LED_BLUE, LOW);
         break;
 
         // Blue LED
         case SCAN:
-            GPIO_write(LED_RED, LOW);
-            GPIO_write(LED_GREEN, LOW);
-            GPIO_write(LED_BLUE, HIGH);
+            GPIO_write(LED_RED, HIGH);
+            GPIO_write(LED_GREEN, HIGH);
+            GPIO_write(LED_BLUE, LOW);
         break;
 
         // Green LED
         case TRACK:
-            GPIO_write(LED_RED, LOW);
-            GPIO_write(LED_GREEN, HIGH);
-            GPIO_write(LED_BLUE, LOW);
+            GPIO_write(LED_RED, HIGH);
+            GPIO_write(LED_GREEN, LOW);
+            GPIO_write(LED_BLUE, HIGH);
         break;
 
         // Yellow LED
         case MANUAL:
-            GPIO_write(LED_RED, HIGH);
-            GPIO_write(LED_GREEN, HIGH);
-            GPIO_write(LED_BLUE, LOW);
+            GPIO_write(LED_RED, LOW);
+            GPIO_write(LED_GREEN, LOW);
+            GPIO_write(LED_BLUE, HIGH);
         break;
 
         // Red LED
         case HOLD:
-            GPIO_write(LED_RED, HIGH);
-            GPIO_write(LED_GREEN, LOW);
-            GPIO_write(LED_BLUE, LOW);
-        break;
-
-        // Cyan LED
-        case STOW_POS:
             GPIO_write(LED_RED, LOW);
             GPIO_write(LED_GREEN, HIGH);
             GPIO_write(LED_BLUE, HIGH);
         break;
 
-        // Purple LED
-        case SHADE:
+        // Cyan LED (RAIN / NIGHT)
+        case STOW_POS:
             GPIO_write(LED_RED, HIGH);
             GPIO_write(LED_GREEN, LOW);
-            GPIO_write(LED_BLUE, HIGH);
+            GPIO_write(LED_BLUE, LOW);
         break;
-    }
-}
 
-// FND_write_CA(): Common anode FND output
-// ecGPIO2의 numberFND 표는 active-high(common cathode) 기준 -> 값을 반전해서 출력
-void FND_write_CA(const int *seg){
-    for(int i = 0; i < 8; i++){
-        GPIO_write(pinFND[i], seg[i] ? LOW : HIGH);   // 1(켜기) -> LOW
+        // Purple LED
+        case SHADE:
+            GPIO_write(LED_RED, LOW);
+            GPIO_write(LED_GREEN, HIGH);
+            GPIO_write(LED_BLUE, LOW);
+        break;
     }
 }
 
@@ -1024,7 +1002,15 @@ void sendStatus(void){
     pkt[3] = (uint8_t)pan_angle;
     pkt[4] = (uint8_t)tilt_angle;
     pkt[5] = (uint8_t)temp;
-    pkt[6] = 0;                     // V*10 : 태양광 패널 없음 -> 0
+    // info byte: [7] night, [6:0] sunrise까지 남은 초
+    uint8_t info = 0;
+    if(flagNight) info |= 0x80;
+    if(sunrise_timing){
+        uint32_t elapsed   = msTicks - sunrise_start_time;
+        uint32_t remain_ms = (elapsed < SUNRISE_TIME) ? (SUNRISE_TIME - elapsed) : 0;
+        info |= (uint8_t)((remain_ms + 999) / 1000) & 0x7F;
+    }
+    pkt[6] = info;                     // V*10 : 태양광 패널 없음 -> 0
     pkt[7] = pkt[1] ^ pkt[2] ^ pkt[3] ^ pkt[4] ^ pkt[5] ^ pkt[6];
 
     // Send status packet

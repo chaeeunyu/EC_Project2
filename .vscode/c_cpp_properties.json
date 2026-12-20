@@ -8,19 +8,19 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "C:/Users/chaeeun/source/repos/EC_Project2/include",
-                "C:/Users/chaeeun/source/repos/EC_Project2",
-                "C:/Users/chaeeun/.platformio/packages/framework-cmsis/CMSIS/Include",
-                "C:/Users/chaeeun/.platformio/packages/framework-cmsis-stm32f4/Include",
+                "C:/Users/sseoy/source/repos/EC_Project2/include",
+                "C:/Users/sseoy/source/repos/EC_Project2",
+                "C:/Users/sseoy/.platformio/packages/framework-cmsis/CMSIS/Include",
+                "C:/Users/sseoy/.platformio/packages/framework-cmsis-stm32f4/Include",
                 ""
             ],
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "C:/Users/chaeeun/source/repos/EC_Project2/include",
-                    "C:/Users/chaeeun/source/repos/EC_Project2",
-                    "C:/Users/chaeeun/.platformio/packages/framework-cmsis/CMSIS/Include",
-                    "C:/Users/chaeeun/.platformio/packages/framework-cmsis-stm32f4/Include",
+                    "C:/Users/sseoy/source/repos/EC_Project2/include",
+                    "C:/Users/sseoy/source/repos/EC_Project2",
+                    "C:/Users/sseoy/.platformio/packages/framework-cmsis/CMSIS/Include",
+                    "C:/Users/sseoy/.platformio/packages/framework-cmsis-stm32f4/Include",
                     ""
                 ]
             },
@@ -32,7 +32,7 @@
                 ""
             ],
             "cStandard": "c11",
-            "compilerPath": "C:/Users/chaeeun/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gcc.exe",
+            "compilerPath": "C:/Users/sseoy/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gcc.exe",
             "compilerArgs": [
                 "-mthumb",
                 "-mcpu=cortex-m4",
